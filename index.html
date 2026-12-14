@@ -181,7 +181,7 @@ html,body{background:#233c60}
 #routeBox{position:fixed;right:12px;top:12px;z-index:17;display:grid;justify-items:center;gap:8px}#routeList{display:grid;gap:4px;padding:8px;background:rgba(181,137,45,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid #f1cf78;border-radius:20px;max-height:70dvh;overflow:auto;box-shadow:0 5px 16px #2b211c55}#routeList button{justify-content:flex-start;font-size:14px}#routeList button[aria-pressed=true]{border-color:#fff3c4;background:rgba(244,215,145,.72)}
 #dpad{right:12px;bottom:12px}#dpad button{background:#23496ff5}#dpad button.is-held{background:#3e81ab}
 #taskBackdrop{position:fixed;inset:0;background:#11244251;z-index:14}
-#dialog{bottom:max(9px,env(safe-area-inset-bottom));text-align:center;padding:10px 14px 15px;max-height:80dvh}.tasktop{display:flex;justify-content:space-between;gap:8px;align-items:center}.tasktop .hb{min-height:44px}.art{font-size:clamp(37px,8vw,65px);min-height:1.15em;line-height:1.1;white-space:pre-wrap}.dbody{min-height:0}.opt{font-size:clamp(15px,3vw,20px);padding:8px 15px;min-height:44px}.opt:focus-visible,.hb:focus-visible,.play:focus-visible,.mode:focus-visible,.marker:focus-visible{outline:3px solid #9de8fb;outline-offset:2px}.dhint{min-height:2.5em}#prompt{margin:6px auto 11px;font-size:clamp(19px,3.6vw,30px);max-width:650px}
+#dialog{bottom:max(9px,env(safe-area-inset-bottom));text-align:center;padding:10px 14px 15px;max-height:80dvh}.tasktop{display:flex;justify-content:space-between;gap:8px;align-items:center}.tasktop .hb{min-height:44px}.art{font-size:clamp(37px,8vw,65px);min-height:1.15em;line-height:1.1;white-space:pre-wrap;display:flex;align-items:center;justify-content:center}.vocabulary-art{display:block;width:clamp(112px,23vw,190px);height:clamp(100px,20vw,150px);object-fit:contain;filter:drop-shadow(0 5px 5px rgba(35,47,30,.16))}.opt:has(.option-art){display:flex;flex-direction:column;align-items:center;gap:4px}.option-art{width:clamp(62px,10vw,94px);height:clamp(54px,9vw,78px);object-fit:contain}.dbody{min-height:0}.opt{font-size:clamp(15px,3vw,20px);padding:8px 15px;min-height:44px}.opt:focus-visible,.hb:focus-visible,.play:focus-visible,.mode:focus-visible,.marker:focus-visible{outline:3px solid #9de8fb;outline-offset:2px}.dhint{min-height:2.5em}#prompt{margin:6px auto 11px;font-size:clamp(19px,3.6vw,30px);max-width:650px}
 #guide{position:fixed;bottom:17px;left:12px;z-index:9;max-width:min(300px,55vw);background:#795921f5;border:2px solid #f0d187;color:#fff9e8;border-radius:19px;padding:8px 12px;font-size:14px;font-weight:800;pointer-events:none}:is(#deliver,#roomExit){position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10;white-space:nowrap;font-size:17px}
 #mapStatus{margin:0;padding:5px;color:#fff;font-size:14px;max-width:195px}#error{position:fixed;z-index:50;inset:0;background:#152d50;color:white;display:grid;place-items:center;padding:30px;text-align:center;font-size:20px}
 @media(pointer:coarse){#dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}:is(#deliver,#roomExit){bottom:118px}}
@@ -315,7 +315,7 @@ html,body{background:#233c60}
 @media(max-width:600px){#dialog{width:92vw;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:18px 14px;border-radius:24px}#dialog #taskTitle{max-width:100%}}
 
 #roomName{left:12px;right:auto;top:auto;bottom:max(18px,env(safe-area-inset-bottom));transform:none}
-#dialog #art:empty{display:none}#dialog #art.task-word{font-size:clamp(28px,5vw,52px);font-weight:800;line-height:1.2;overflow-wrap:anywhere;color:#31533e}
+#dialog #art:empty{display:none}#dialog #art.task-word{font-size:clamp(28px,5vw,52px);font-weight:800;line-height:1.2;overflow-wrap:anywhere;color:#31533e}#dialog .vocabulary-art{width:clamp(112px,20vw,170px);height:clamp(88px,15vh,132px)}
 #taskProgress{width:min(360px,80%);height:10px;margin:18px auto 12px;overflow:hidden;border-radius:99px;background:#d6ddc9;border:1px solid #aebd9d}#taskProgressFill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#709b4e,#98bc62);transition:width .3s ease}@media(prefers-reduced-motion:reduce){#taskProgressFill{transition:none}}
 </style></head><body><main id="farmScreen">
 <canvas id="gl" aria-label="Заснеженная ферма"></canvas>
@@ -409,34 +409,13 @@ html,body{background:#233c60}
 </script>
 <script>
 const stops=[
- {name:'Курятник',animal:'курица',icon:'🌾',routeIcon:'🐔',cargo:'Зерновая смесь для кур',mode:'phrases',title:'Мой, моя, моё',quiz:[
- ['🐓','Чей это петушок?',['Мой петушок','Моя петушок','Моё петушок']],
- ['🐔','Чья это курочка?',['Моя курочка','Мой курочка','Моё курочка']],
- ['🥚','Чьё это яйцо?',['Моё яйцо','Моя яйцо','Мой яйцо']]]},
- {name:'Кроличий домик',animal:'кролик',icon:'🥕',routeIcon:'🐇',cargo:'Сено и морковь для кроликов',mode:'words',title:'Назови ласково',quiz:[
- ['🥕','Как ласково назвать морковь?',['Морковка','Морковища','Морковный']],
- ['🐇','Как ласково назвать зайца?',['Зайчик','Зайчиха','Заячий']],
- ['🏠','Как ласково назвать дом?',['Домик','Домовой','Домище']]]},
- {name:'Хлев',animal:'поросёнок',icon:'🐖',routeIcon:'🐖',cargo:'Кормовая свёкла и тыква',mode:'phrases',title:'Мой, моя, моё',quiz:[
- ['трактор','Назови правильно.',['мой','моя','моё']],
- ['','Что не подходит?',['молоко','корова','овца','коза']],
- ['','Исправь ошибку: «Это моя молоко».',['Это моё молоко.','Это мой молоко.','Это моя молоко.']]]},
- {name:'Сарай',animal:'собака',icon:'🧵',routeIcon:'🧰',cargo:'Гвозди и прочная верёвка',mode:'phrases',title:'Уборка в сарае',quiz:[
- ['🧹','Поставь метлу у полки. Где теперь метла?',['У полки','На полке','Под полкой'],'side'],
- ['🧺','Поставь корзину на полку. Где теперь корзина?',['На полке','Под полкой','У полки'],'top'],
- ['🪣','Поставь ведро под полку. Где теперь ведро?',['Под полкой','На полке','У полки'],'below']]},
- {name:'Амбар',animal:'корова',icon:'🪥',routeIcon:'🐄',cargo:'Щётки для ухода за лошадьми',mode:'words',title:'Мамы и детёныши',quiz:[
- ['🐄','Кто у коровы?',['Телёнок','Ягнёнок','Поросёнок']],
- ['🐑','Кто у овцы?',['Ягнёнок','Телёнок','Козлёнок']],
- ['🐐','Кто у козы?',['Козлёнок','Щенок','Ягнёнок']]]},
- {name:'Пекарня и сыроварня',animal:'коза',icon:'🫙',routeIcon:'🧀',cargo:'Дрожжи и сырная закваска',mode:'words',title:'Из чего сделано?',quiz:[
- ['🧺','Корзина из соломы. Какая она?',['Соломенная','Деревянная','Бумажная']],
- ['🪑','Стул из дерева. Какой он?',['Деревянный','Стеклянный','Соломенный']],
- ['🔔','Украшение из бумаги. Какое оно?',['Бумажное','Соломенное','Деревянное']]]},
- {name:'Дом фермера',animal:'кот',icon:'🍯',routeIcon:'🏡',cargo:'Мёд и травяной чай',mode:'phrases',title:'Какой? Какая? Какое?',quiz:[
- ['🐈','У кота густая мягкая шерсть. Какой кот?',['Пушистый','Круглая','Колючее']],
- ['⭐','Звезда светится на ёлке. Какая она?',['Яркая','Яркий','Яркое']],
- ['🪟','Через окно видно двор. Какое стекло?',['Прозрачное','Мягкий','Колючая']]]}
+ {name:'Курятник',animal:'курица',icon:'🌾',routeIcon:'🐔',cargo:'Зерновая смесь для кур',mode:'phrases',title:'Мой, моя, моё',quiz:[]},
+ {name:'Кроличий домик',temporarilyClosed:true,animal:'кролик',icon:'🥕',routeIcon:'🐇',cargo:'Сено и морковь для кроликов',mode:'words',title:'Назови ласково',quiz:[]},
+ {name:'Хлев',animal:'поросёнок',icon:'🐖',routeIcon:'🐖',cargo:'Кормовая свёкла и тыква',mode:'phrases',title:'Мой, моя, моё',quiz:[]},
+ {name:'Сарай',animal:'собака',icon:'🧵',routeIcon:'🧰',cargo:'Гвозди и прочная верёвка',mode:'phrases',title:'Уборка в сарае',quiz:[]},
+ {name:'Амбар',animal:'корова',icon:'🪥',routeIcon:'🐄',cargo:'Щётки для ухода за лошадьми',mode:'words',title:'Мамы и детёныши',quiz:[]},
+ {name:'Пекарня и сыроварня',animal:'коза',icon:'🫙',routeIcon:'🧀',cargo:'Дрожжи и сырная закваска',mode:'words',title:'Из чего сделано?',quiz:[]},
+ {name:'Дом фермера',animal:'кот',icon:'🍯',routeIcon:'🏡',cargo:'Мёд и травяной чай',mode:'phrases',title:'Какой? Какая? Какое?',quiz:[]}
 ];
 
 const $=id=>document.getElementById(id);
@@ -6810,6 +6789,7 @@ function furnishFarmRoom(index){
  }
 
  if(index===6)furnishFarmhouse();
+ if(index===1)buildRabbitCornerHome();
 }
 
 const farmhouseLoft={height:3.67,edge:-2.95,stairsX:-4.72,stairsFoot:2.70};
@@ -6881,7 +6861,7 @@ function farmhouseSofa(x,z,heading,width,cloth,edge){
   for(const edgeSide of [-1,1])for(let i=0;i<3;i++){
    const crease=box(pillow,side>0?0x65765c:0xad9774,edgeSide*(.18-i*.014),-.12+i*.11,.075,.003,.043,.003);crease.rotation.z=edgeSide*.45;
   }
-  buildRabbitCornerHome();
+
  }
 
 }
@@ -11172,7 +11152,9 @@ function animateUnpacking(time){
  return elapsed;
 }
 const workSpot={x:0,z:-1.9};
-const workshopTaskSpot={x:.35,z:2.40};
+const barnTasksEnabled=false; // Temporarily paused at user request.
+const workshopTasksEnabled=false; // Temporarily paused at user request.
+const workshopTaskSpot={x:3.55,z:-4.15};
 const workZone=activityZone(indoors,workSpot.x,workSpot.z,.88);
 workZone.outer.material.opacity=.44;
 insideHero.scale.setScalar(sheepScale);
@@ -11366,7 +11348,7 @@ function buildRoom(s){
  ceiling=index===6?8.35:[0,4,7,8].includes(index)?7.25:5.85;
   const taskSpot=index===3?{x:workshopTaskSpot.x*roomScale,z:workshopTaskSpot.z*roomScale}:workSpot;
   workZone.zone.position.set(taskSpot.x,.045,taskSpot.z);
-  workZone.zone.visible=!s.roomKind&&index!==1;
+  workZone.zone.visible=!s.roomKind&&index!==1&&(index!==3||workshopTasksEnabled)&&(index!==4||barnTasksEnabled);
  placedParcel=s.roomKind?null:unpackingParcel(carriedParcel,index,true);
  nextWindowFrame=0;nextWindow=0;
  captureYard(index,roomViews(index));
@@ -11881,7 +11863,7 @@ function clearControls(){distanceSinceStep=0;clearCameraPointers();keys.clear();
 function setRoute(open){show('routeList',open);$('map').setAttribute('aria-expanded',open);}
 $('map').onclick=()=>setRoute($('routeList').classList.contains('hidden'));
 function start(){
- wakeAudio();active=stops.slice();done=new Set();target=null;near=null;guidedRoute=null;
+ wakeAudio();active=stops.filter(s=>!s.temporarilyClosed);done=new Set();target=null;near=null;guidedRoute=null;
  x=farmSpawn.x;z=farmSpawn.z;yaw=camYaw=orbitYaw=farmSpawn.heading;camLift=orbitLift=0;cameraZoom=1;state='play';station=null;clearControls();syncMusic();
  resetCameraFollow(x,z);
  farmIntroStart=matchMedia('(prefers-reduced-motion: reduce)').matches?null:clock;
@@ -11899,7 +11881,7 @@ $('btnMenu').onclick=()=>{if(state==='play'||state==='room'){clearControls();$('
 $('exit').addEventListener('close',()=>{if($('exit').returnValue==='leave')menu();});
  function selectStop(s){if(s!==target)guidedRoute=null;target=s;setRoute(false);updateUI();updateRouteGuide();}
  function teleportToStop(s){
-  if(locationsUnderDevelopment)return;
+  if(locationsUnderDevelopment||s?.temporarilyClosed)return;
   if(state==='room'){
    if(sceneChange||!s||s===station)return;
    transitionTo(()=>{
@@ -11982,13 +11964,13 @@ function updateTransition(dt){
  $('sceneFade').style.opacity=String(dark*dark*(3-2*dark));
  if(progress===1){sceneChange=null;show('sceneFade',false);}
 }
-const locationsUnderDevelopment=true;
+const locationsUnderDevelopment=false;
 function enterRoom(s){
- if(locationsUnderDevelopment||state!=='play'||!s||done.has(s))return;
+ if(locationsUnderDevelopment||state!=='play'||!s||s.temporarilyClosed||done.has(s))return;
  transitionTo(()=>openRoom(s));
 }
 function openRoom(s){
- if(state!=='play'||!s||done.has(s))return;
+ if(state!=='play'||!s||s.temporarilyClosed||done.has(s))return;
  station=s;roomProps=[];
  taskStage=null;taskCameraFocus=0;placementAnimations=[];carriedCardboard.visible=true;
  for(const tape of carriedCardboard.userData.tapeParts||[])tape.visible=true;
@@ -12025,7 +12007,7 @@ const taskHints={
  'Сарай':['Метла стоит рядом с полкой.','Корзина находится сверху, на полке.','Ведро стоит снизу, под полкой.'],
  'Амбар':['Детёныш коровы называется телёнком.','Детёныш овцы — ягнёнок.','Детёныш козы называется козлёнком.'],
  'Пекарня и сыроварня':['Корзина сделана из соломы.','Стул сделан из дерева.','Украшение сделано из бумаги.'],
- 'Дом фермера':['У кота мягкая густая шерсть.','Звезда светится ярко.','У слова «дом» мужской род.']
+ 'Дом фермера':["У кота мягкая густая шерсть.", "Звезда светится ярко.", "Стекло пропускает свет: через него видно двор.", "Скажи: «Полосатый».", "Скажи: «Мягкая».", "Скажи: «Круглое».", "Скажи: «Тёплый».", "Скажи: «Чистая».", "Скажи: «Маленькое».", "Скажи: «Кислый».", "Скажи: «Зелёная».", "Скажи: «Хрустящее»."]
 };
 function setCarriedCartonOpen(open){
  carriedCardboard.visible=!open;
@@ -12036,6 +12018,7 @@ function setCarriedCartonOpen(open){
  for(const item of placedParcel.items)item.visible=true;
 }
 function begin(s){
+ if((s===stops[3]&&!workshopTasksEnabled)||(s===stops[4]&&!barnTasksEnabled))return;
  if(sceneChange||state!=='room'||taskStage||s!==station||!roomNear)return;
  prepareLocationTasks(s);
  carriedParcel.visible=true;setCarriedCartonOpen(true);
@@ -12048,68 +12031,32 @@ function begin(s){
 function shuffled(arr){
  const copy=arr.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;
 }
-// Vocabulary supplied for the three possessive-pronoun exercises.
-const possessiveWords={
- 'мой':['трактор','петух','конь','сарай','кролик','инвентарь','урожай','забор','поросёнок','бык'],
- 'моя':['корова','лошадь','овца','курица','лопата','лейка','телега','грядка','свинья','коза'],
- 'моё':['молоко','яйцо','сено','ведро','поле','зерно','корыто','пугало','яблоко','гнездо']
-};
 function questionsPerTask(){return {all:3,words:7,phrases:12}[mode]||3;}
-const dairyTaskBanks=[[["Морс из клюквы. Какой он?", "клюквенный", "клюквовый", "клюквиный"], ["Сок из яблок. Какой он?", "яблочный", "яблоковый", "яблокиный"], ["Каша из молока. Какая она?", "молочная", "молоковая", "молокиная"], ["Суп из гороха. Какой он?", "гороховый", "горохиный", "горохный"], ["Варенье из малины. Какое оно?", "малиновое", "малинное", "малининое"], ["Котлета из мяса. Какая она?", "мясная", "мясовая", "мясина"], ["Омлет из яиц. Какой он?", "яичный", "яйцовый", "яйциный"], ["Пюре из картошки. Какое оно?", "картофельное", "картофелиное", "картофельчатое"], ["Пирог с капустой. Какой он?", "капустный", "капустовый", "капустиный"], ["Салат из моркови. Какой он?", "морковный", "морковиный", "морковчатый"], ["Каша из тыквы. Какая она?", "тыквенная", "тыквовая", "тыквиная"], ["Сыр из творога. Какой он?", "творожный", "творогиный", "творогный"]], [["Молоко", "свежее", "деревянное"], ["Сковорода", "горячая", "пушистая"], ["Петух", "громкий", "стеклянный"], ["Яблоко", "сочное", "резиновый"], ["Ложка", "металлическая", "молочный"], ["Трактор", "большой", "сладкая"], ["Тесто", "мягкое", "колючий"], ["Корова", "пятнистая", "кирпичный"], ["Чайник", "кипящий", "шерстяная"], ["Сено", "сухое", "жидкий"], ["Хлеб", "душистый", "мокрая"], ["Кувшин", "глиняный", "кислая"]], [["Лимон сладкий?", "Нет, он кислый!", "Да, он сладкий!"], ["Мороженое горячее?", "Нет, оно холодное!", "Да, оно горячее!"], ["Поросёнок чистый?", "Нет, он грязный!", "Да, он чистый!"], ["Суп из кастрюли холодный?", "Нет, он горячий!", "Да, он холодный!"], ["Хлеб твёрдый, как камень?", "Нет, он мягкий!", "Да, он твёрдый!"], ["Корова маленькая, как мышка?", "Нет, она большая!", "Да, она маленькая!"], ["Сахар солёный?", "Нет, он сладкий!", "Да, он солёный!"], ["Кролик смелый, как лев?", "Нет, он пугливый!", "Да, он смелый!", "Можно сказать: «Нет, он трусливый!»"], ["Нож тупой, как ложка?", "Нет, он острый!", "Да, он тупой!"], ["Перец сладкий, как конфета?", "Нет, он горький!", "Да, он сладкий!", "Можно сказать: «Нет, он острый!»"], ["Цыплёнок колючий, как ёжик?", "Нет, он пушистый!", "Да, он колючий!", "Можно сказать: «Нет, он мягкий!»"], ["Тарелка бумажная, как салфетка?", "Нет, она стеклянная!", "Да, она бумажная!", "Можно сказать: «Нет, она фарфоровая!» или «Нет, она твёрдая!»"]]];
-function prepareDairyTasks(s){
- const titles=['Назови правильно','Подбери нужное слово','Исправь ошибку'];
- s.quiz=[];s.taskTitles=[];taskHints[s.name]=[];
- dairyTaskBanks.forEach((bank,type)=>{
-  // Sample the full bank without replacement for each exercise.
-  for(const entry of shuffled(bank).slice(0,s.questionsPerTask)){
-   const [prompt,correct,wrong,extra]=entry;
-   const answers=type===0?[correct,wrong,extra]:[correct,wrong];
-   s.quiz.push(['',prompt,answers]);s.taskTitles.push(titles[type]);
-   taskHints[s.name].push(type===2?`Скажи: «${correct}»${extra?' '+extra:''}`:`Скажи: «${correct}».`);
-  }
- });
-}
+const approvedFarmTasks={"source": "Рождество_на_ферме_252_задания.docx", "source_sha256": "efbf095efe669a5fd0e4bff8ee9b2c8ea5d119ce3b3769f4be940d31ec6177d7", "directions": [{"id": "1", "title": "Словоизменение существительных", "exercises": [{"id": "1.1", "title": "Один — много", "tasks": [{"id": "1.1.01", "question": "Корова", "answer": "Коровы"}, {"id": "1.1.02", "question": "Овца", "answer": "Овцы"}, {"id": "1.1.03", "question": "Коза", "answer": "Козы"}, {"id": "1.1.04", "question": "Лошадь", "answer": "Лошади"}, {"id": "1.1.05", "question": "Петух", "answer": "Петухи"}, {"id": "1.1.06", "question": "Гусь", "answer": "Гуси"}, {"id": "1.1.07", "question": "Подарок", "answer": "Подарки"}, {"id": "1.1.08", "question": "Снежинка", "answer": "Снежинки"}, {"id": "1.1.09", "question": "Колокольчик", "answer": "Колокольчики"}, {"id": "1.1.10", "question": "Свеча", "answer": "Свечи"}, {"id": "1.1.11", "question": "Ведро", "answer": "Вёдра"}, {"id": "1.1.12", "question": "Дерево", "answer": "Деревья"}]}, {"id": "1.2", "title": "Много — один", "tasks": [{"id": "1.2.01", "question": "Кролики", "answer": "Кролик"}, {"id": "1.2.02", "question": "Утки", "answer": "Утка"}, {"id": "1.2.03", "question": "Индюки", "answer": "Индюк"}, {"id": "1.2.04", "question": "Цыплята", "answer": "Цыплёнок"}, {"id": "1.2.05", "question": "Поросята", "answer": "Поросёнок"}, {"id": "1.2.06", "question": "Телятa", "answer": "Телёнок"}, {"id": "1.2.07", "question": "Ёлки", "answer": "Ёлка"}, {"id": "1.2.08", "question": "Пряники", "answer": "Пряник"}, {"id": "1.2.09", "question": "Фонарики", "answer": "Фонарик"}, {"id": "1.2.10", "question": "Венки", "answer": "Венок"}, {"id": "1.2.11", "question": "Снеговики", "answer": "Снеговик"}, {"id": "1.2.12", "question": "Звёзды", "answer": "Звезда"}]}, {"id": "1.3", "title": "Чего много?", "tasks": [{"id": "1.3.01", "question": "Курица", "answer": "Много куриц"}, {"id": "1.3.02", "question": "Гусь", "answer": "Много гусей"}, {"id": "1.3.03", "question": "Овца", "answer": "Много овец"}, {"id": "1.3.04", "question": "Лошадь", "answer": "Много лошадей"}, {"id": "1.3.05", "question": "Утка", "answer": "Много уток"}, {"id": "1.3.06", "question": "Яйцо", "answer": "Много яиц"}, {"id": "1.3.07", "question": "Морковь", "answer": "Много морковок"}, {"id": "1.3.08", "question": "Подарок", "answer": "Много подарков"}, {"id": "1.3.09", "question": "Конфета", "answer": "Много конфет"}, {"id": "1.3.10", "question": "Свеча", "answer": "Много свечей"}, {"id": "1.3.11", "question": "Варежка", "answer": "Много варежек"}, {"id": "1.3.12", "question": "Снежинка", "answer": "Много снежинок"}]}]}, {"id": "2", "title": "Словообразование существительных", "exercises": [{"id": "2.1", "title": "Назови ласково", "tasks": [{"id": "2.1.01", "question": "Коза", "answer": "Козочка"}, {"id": "2.1.02", "question": "Корова", "answer": "Коровушка"}, {"id": "2.1.03", "question": "Овца", "answer": "Овечка"}, {"id": "2.1.04", "question": "Утка", "answer": "Уточка"}, {"id": "2.1.05", "question": "Кролик", "answer": "Крольчонок*"}, {"id": "2.1.06", "question": "Петух", "answer": "Петушок"}, {"id": "2.1.07", "question": "Ёлка", "answer": "Ёлочка"}, {"id": "2.1.08", "question": "Звезда", "answer": "Звёздочка"}, {"id": "2.1.09", "question": "Свеча", "answer": "Свечечка"}, {"id": "2.1.10", "question": "Колокол", "answer": "Колокольчик"}, {"id": "2.1.11", "question": "Снег", "answer": "Снежок"}, {"id": "2.1.12", "question": "Ведро", "answer": "Ведёрко"}]}, {"id": "2.2", "title": "Найди малыша", "tasks": [{"id": "2.2.01", "question": "Кто у коровы?", "answer": "Телёнок"}, {"id": "2.2.02", "question": "Кто у лошади?", "answer": "Жеребёнок"}, {"id": "2.2.03", "question": "Кто у свиньи?", "answer": "Поросёнок"}, {"id": "2.2.04", "question": "Кто у овцы?", "answer": "Ягнёнок"}, {"id": "2.2.05", "question": "Кто у козы?", "answer": "Козлёнок"}, {"id": "2.2.06", "question": "Кто у курицы?", "answer": "Цыплёнок"}, {"id": "2.2.07", "question": "Кто у утки?", "answer": "Утёнок"}, {"id": "2.2.08", "question": "Кто у гусыни?", "answer": "Гусёнок"}, {"id": "2.2.09", "question": "Кто у индюшки?", "answer": "Индюшонок"}, {"id": "2.2.10", "question": "Кто у крольчихи?", "answer": "Крольчонок"}, {"id": "2.2.11", "question": "Кто у кошки?", "answer": "Котёнок"}, {"id": "2.2.12", "question": "Кто у собаки?", "answer": "Щенок"}]}, {"id": "2.3", "title": "Где живут животные?", "tasks": [{"id": "2.3.01", "question": "Где живут коровы?", "answer": "В коровнике"}, {"id": "2.3.02", "question": "Где живут лошади?", "answer": "В конюшне"}, {"id": "2.3.03", "question": "Где живут свиньи?", "answer": "В свинарнике"}, {"id": "2.3.04", "question": "Где живут овцы?", "answer": "В овчарне"}, {"id": "2.3.05", "question": "Где живут куры?", "answer": "В курятнике"}, {"id": "2.3.06", "question": "Где живут кролики?", "answer": "В крольчатнике"}, {"id": "2.3.07", "question": "Где живут гуси?", "answer": "В гусятнике"}, {"id": "2.3.08", "question": "Где живут утки?", "answer": "В утятнике"}, {"id": "2.3.09", "question": "Где живут индюки?", "answer": "В индюшатнике"}, {"id": "2.3.10", "question": "Где живут козы?", "answer": "В козлятнике"}, {"id": "2.3.11", "question": "Где живут голуби?", "answer": "В голубятне"}, {"id": "2.3.12", "question": "Где живут пчёлы?", "answer": "В улье"}]}]}, {"id": "3", "title": "Словообразование прилагательных", "exercises": [{"id": "3.1", "title": "Чей след на снегу?", "tasks": [{"id": "3.1.01", "question": "След кошки — чей?", "answer": "Кошачий"}, {"id": "3.1.02", "question": "След собаки — чей?", "answer": "Собачий"}, {"id": "3.1.03", "question": "След коровы — чей?", "answer": "Коровий"}, {"id": "3.1.04", "question": "След козы — чей?", "answer": "Козий"}, {"id": "3.1.05", "question": "След овцы — чей?", "answer": "Овечий"}, {"id": "3.1.06", "question": "След лошади — чей?", "answer": "Лошадиный"}, {"id": "3.1.07", "question": "След свиньи — чей?", "answer": "Свиной"}, {"id": "3.1.08", "question": "След курицы — чей?", "answer": "Куриный"}, {"id": "3.1.09", "question": "След утки — чей?", "answer": "Утиный"}, {"id": "3.1.10", "question": "След гуся — чей?", "answer": "Гусиный"}, {"id": "3.1.11", "question": "След кролика — чей?", "answer": "Кроличий"}, {"id": "3.1.12", "question": "След мыши — чей?", "answer": "Мышиный"}]}, {"id": "3.2", "title": "Рождественская мастерская", "tasks": [{"id": "3.2.01", "question": "Шар из стекла", "answer": "Стеклянный"}, {"id": "3.2.02", "question": "Звезда из бумаги", "answer": "Бумажная"}, {"id": "3.2.03", "question": "Лошадка из дерева", "answer": "Деревянная"}, {"id": "3.2.04", "question": "Колокольчик из металла", "answer": "Металлический"}, {"id": "3.2.05", "question": "Ангел из фарфора", "answer": "Фарфоровый"}, {"id": "3.2.06", "question": "Снежинка из картона", "answer": "Картонная"}, {"id": "3.2.07", "question": "Носок из шерсти", "answer": "Шерстяной"}, {"id": "3.2.08", "question": "Лента из атласа", "answer": "Атласная"}, {"id": "3.2.09", "question": "Игрушка из фетра", "answer": "Фетровая"}, {"id": "3.2.10", "question": "Свеча из воска", "answer": "Восковая"}, {"id": "3.2.11", "question": "Фигурка из глины", "answer": "Глиняная"}, {"id": "3.2.12", "question": "Бант из бархата", "answer": "Бархатный"}]}, {"id": "3.3", "title": "Рождественское угощение", "tasks": [{"id": "3.3.01", "question": "Пирог из яблок", "answer": "Яблочный"}, {"id": "3.3.02", "question": "Пирог из тыквы", "answer": "Тыквенный"}, {"id": "3.3.03", "question": "Печенье с имбирём", "answer": "Имбирное"}, {"id": "3.3.04", "question": "Пряник с мёдом", "answer": "Медовый"}, {"id": "3.3.05", "question": "Печенье с шоколадом", "answer": "Шоколадное"}, {"id": "3.3.06", "question": "Пудинг из творога", "answer": "Творожный"}, {"id": "3.3.07", "question": "Кекс с лимоном", "answer": "Лимонный"}, {"id": "3.3.08", "question": "Коктейль из молока", "answer": "Молочный"}, {"id": "3.3.09", "question": "Сок из апельсинов", "answer": "Апельсиновый"}, {"id": "3.3.10", "question": "Компот из вишни", "answer": "Вишнёвый"}, {"id": "3.3.11", "question": "Варенье из малины", "answer": "Малиновое"}, {"id": "3.3.12", "question": "Салат из моркови", "answer": "Морковный"}]}]}, {"id": "4", "title": "Согласование частей речи", "exercises": [{"id": "4.1", "title": "Наряжаем ёлку", "tasks": [{"id": "4.1.01", "question": "Красный + шар", "answer": "Красный шар"}, {"id": "4.1.02", "question": "Красный + звезда", "answer": "Красная звезда"}, {"id": "4.1.03", "question": "Красный + сердечко", "answer": "Красное сердечко"}, {"id": "4.1.04", "question": "Красный + банты", "answer": "Красные банты"}, {"id": "4.1.05", "question": "Золотой + колокольчик", "answer": "Золотой колокольчик"}, {"id": "4.1.06", "question": "Золотой + гирлянда", "answer": "Золотая гирлянда"}, {"id": "4.1.07", "question": "Золотой + украшение", "answer": "Золотое украшение"}, {"id": "4.1.08", "question": "Золотой + шары", "answer": "Золотые шары"}, {"id": "4.1.09", "question": "Серебряный + фонарик", "answer": "Серебряный фонарик"}, {"id": "4.1.10", "question": "Серебряный + снежинка", "answer": "Серебряная снежинка"}, {"id": "4.1.11", "question": "Серебряный + кольцо", "answer": "Серебряное кольцо"}, {"id": "4.1.12", "question": "Серебряный + звёзды", "answer": "Серебряные звёзды"}]}, {"id": "4.2", "title": "Переполох на ферме", "tasks": [{"id": "4.2.01", "question": "1 + петух", "answer": "Один петух"}, {"id": "4.2.02", "question": "2 + петух", "answer": "Два петуха"}, {"id": "4.2.03", "question": "5 + петух", "answer": "Пять петухов"}, {"id": "4.2.04", "question": "1 + овца", "answer": "Одна овца"}, {"id": "4.2.05", "question": "2 + овца", "answer": "Две овцы"}, {"id": "4.2.06", "question": "5 + овца", "answer": "Пять овец"}, {"id": "4.2.07", "question": "3 + корова", "answer": "Три коровы"}, {"id": "4.2.08", "question": "6 + корова", "answer": "Шесть коров"}, {"id": "4.2.09", "question": "4 + поросёнок", "answer": "Четыре поросёнка"}, {"id": "4.2.10", "question": "7 + поросёнок", "answer": "Семь поросят"}, {"id": "4.2.11", "question": "3 + гусь", "answer": "Три гуся"}, {"id": "4.2.12", "question": "8 + гусь", "answer": "Восемь гусей"}]}, {"id": "4.3", "title": "Разбираем рождественские подарки", "tasks": [{"id": "4.3.01", "question": "1 + красный + шар", "answer": "Один красный шар"}, {"id": "4.3.02", "question": "2 + красный + шар", "answer": "Два красных шара"}, {"id": "4.3.03", "question": "5 + красный + шар", "answer": "Пять красных шаров"}, {"id": "4.3.04", "question": "1 + белый + снежинка", "answer": "Одна белая снежинка"}, {"id": "4.3.05", "question": "2 + белый + снежинка", "answer": "Две белые снежинки"}, {"id": "4.3.06", "question": "5 + белый + снежинка", "answer": "Пять белых снежинок"}, {"id": "4.3.07", "question": "1 + имбирный + печенье", "answer": "Одно имбирное печенье"}, {"id": "4.3.08", "question": "3 + имбирный + печенье", "answer": "Три имбирных печенья"}, {"id": "4.3.09", "question": "6 + имбирный + печенье", "answer": "Шесть имбирных печений"}, {"id": "4.3.10", "question": "4 + маленький + подарок", "answer": "Четыре маленьких подарка"}, {"id": "4.3.11", "question": "7 + золотой + звезда", "answer": "Семь золотых звёзд"}, {"id": "4.3.12", "question": "8 + сладкий + конфета", "answer": "Восемь сладких конфет"}]}]}, {"id": "5", "title": "Употребление падежных форм", "exercises": [{"id": "5.1", "title": "Кто спрятался?", "tasks": [{"id": "5.1.01", "question": "Корова", "answer": "Не стало коровы"}, {"id": "5.1.02", "question": "Лошадь", "answer": "Не стало лошади"}, {"id": "5.1.03", "question": "Коза", "answer": "Не стало козы"}, {"id": "5.1.04", "question": "Овца", "answer": "Не стало овцы"}, {"id": "5.1.05", "question": "Петух", "answer": "Не стало петуха"}, {"id": "5.1.06", "question": "Гусь", "answer": "Не стало гуся"}, {"id": "5.1.07", "question": "Утка", "answer": "Не стало утки"}, {"id": "5.1.08", "question": "Свинья", "answer": "Не стало свиньи"}, {"id": "5.1.09", "question": "Кролик", "answer": "Не стало кролика"}, {"id": "5.1.10", "question": "Индюк", "answer": "Не стало индюка"}, {"id": "5.1.11", "question": "Кошка", "answer": "Не стало кошки"}, {"id": "5.1.12", "question": "Собака", "answer": "Не стало собаки"}]}, {"id": "5.2", "title": "Угощаем животных", "tasks": [{"id": "5.2.01", "question": "Кому дадим сено? (корова)", "answer": "Корове"}, {"id": "5.2.02", "question": "Кому дадим овёс? (лошадь)", "answer": "Лошади"}, {"id": "5.2.03", "question": "Кому дадим траву? (овца)", "answer": "Овце"}, {"id": "5.2.04", "question": "Кому дадим морковь? (кролик)", "answer": "Кролику"}, {"id": "5.2.05", "question": "Кому дадим зерно? (курица)", "answer": "Курице"}, {"id": "5.2.06", "question": "Кому дадим пшеницу? (петух)", "answer": "Петуху"}, {"id": "5.2.07", "question": "Кому дадим сено? (коза)", "answer": "Козе"}, {"id": "5.2.08", "question": "Кому дадим тыкву? (свинья)", "answer": "Свинье"}, {"id": "5.2.09", "question": "Кому дадим овёс? (гусь)", "answer": "Гусю"}, {"id": "5.2.10", "question": "Кому дадим горох? (утка)", "answer": "Утке"}, {"id": "5.2.11", "question": "Кому дадим мясо? (кошка)", "answer": "Кошке"}, {"id": "5.2.12", "question": "Кому дадим корм? (собака)", "answer": "Собаке"}]}, {"id": "5.3", "title": "Готовимся к Рождеству", "tasks": [{"id": "5.3.01", "question": "Чем расчистим снег?", "answer": "Лопатой"}, {"id": "5.3.02", "question": "Чем подметём двор?", "answer": "Метлой"}, {"id": "5.3.03", "question": "Чем перенесём воду?", "answer": "Ведром"}, {"id": "5.3.04", "question": "Чем расчешем гриву лошади?", "answer": "Щёткой"}, {"id": "5.3.05", "question": "Чем раскатаем тесто?", "answer": "Скалкой"}, {"id": "5.3.06", "question": "Чем перемешаем тесто?", "answer": "Ложкой"}, {"id": "5.3.07", "question": "Чем вырежем снежинку?", "answer": "Ножницами"}, {"id": "5.3.08", "question": "Чем раскрасим игрушку?", "answer": "Кисточкой"}, {"id": "5.3.09", "question": "Чем перевяжем подарок?", "answer": "Лентой"}, {"id": "5.3.10", "question": "Чем украсим ёлку?", "answer": "Шарами"}, {"id": "5.3.11", "question": "Чем украсим окно?", "answer": "Снежинками"}, {"id": "5.3.12", "question": "Чем украсим крыльцо?", "answer": "Гирляндой"}]}]}, {"id": "6", "title": "Предложно-падежные конструкции", "exercises": [{"id": "6.1", "title": "Где спрятались животные?", "tasks": [{"id": "6.1.01", "question": "Где сидит кот?", "answer": "На крыше"}, {"id": "6.1.02", "question": "Где спряталась мышь?", "answer": "Под мешком"}, {"id": "6.1.03", "question": "Где стоит корова?", "answer": "В сарае"}, {"id": "6.1.04", "question": "Где спрятался кролик?", "answer": "За ёлкой"}, {"id": "6.1.05", "question": "Где летит птица?", "answer": "Над домом"}, {"id": "6.1.06", "question": "Где стоит лошадь?", "answer": "Перед воротами"}, {"id": "6.1.07", "question": "Где сидит собака?", "answer": "Около будки"}, {"id": "6.1.08", "question": "Где стоит овца?", "answer": "Между ёлками"}, {"id": "6.1.09", "question": "Где сидит петух?", "answer": "На заборе"}, {"id": "6.1.10", "question": "Где стоит гусь?", "answer": "Возле снеговика"}, {"id": "6.1.11", "question": "Где спрятался поросёнок?", "answer": "Под скамейкой"}, {"id": "6.1.12", "question": "Где стоит коза?", "answer": "За стогом сена"}]}, {"id": "6.2", "title": "Куда положим подарки?", "tasks": [{"id": "6.2.01", "question": "Куда положим подарок?", "answer": "Под ёлку"}, {"id": "6.2.02", "question": "Куда положим конфеты?", "answer": "В мешок"}, {"id": "6.2.03", "question": "Куда повесим звезду?", "answer": "На ёлку"}, {"id": "6.2.04", "question": "Куда поставим свечу?", "answer": "На стол"}, {"id": "6.2.05", "question": "Куда положим пряники?", "answer": "В корзину"}, {"id": "6.2.06", "question": "Куда поставим фонарик?", "answer": "Около двери"}, {"id": "6.2.07", "question": "Куда положим коробку?", "answer": "За кресло"}, {"id": "6.2.08", "question": "Куда повесим гирлянду?", "answer": "Над окном"}, {"id": "6.2.09", "question": "Куда поставим снеговика?", "answer": "Перед домом"}, {"id": "6.2.10", "question": "Куда положим морковь?", "answer": "В кормушку"}, {"id": "6.2.11", "question": "Куда поставим ведро?", "answer": "Под скамейку"}, {"id": "6.2.12", "question": "Куда поставим маленькую ёлку?", "answer": "Между окнами"}]}, {"id": "6.3", "title": "Откуда появился?", "tasks": [{"id": "6.3.01", "question": "Откуда вышла корова?", "answer": "Из сарая"}, {"id": "6.3.02", "question": "Откуда спрыгнул кот?", "answer": "С крыши"}, {"id": "6.3.03", "question": "Откуда выбежала мышь?", "answer": "Из-под мешка"}, {"id": "6.3.04", "question": "Откуда выглянул кролик?", "answer": "Из-за ёлки"}, {"id": "6.3.05", "question": "Откуда слетел петух?", "answer": "С забора"}, {"id": "6.3.06", "question": "Откуда вышла лошадь?", "answer": "Из конюшни"}, {"id": "6.3.07", "question": "Откуда достали подарок?", "answer": "Из мешка"}, {"id": "6.3.08", "question": "Откуда вылез поросёнок?", "answer": "Из-под скамейки"}, {"id": "6.3.09", "question": "Откуда вышла коза?", "answer": "Из-за стога сена"}, {"id": "6.3.10", "question": "Откуда упал шарик?", "answer": "С ёлки"}, {"id": "6.3.11", "question": "Откуда отошла собака?", "answer": "От будки"}, {"id": "6.3.12", "question": "Откуда достали коробку?", "answer": "Из-под ёлки"}]}]}, {"id": "7", "title": "Словоизменение и словообразование глаголов", "exercises": [{"id": "7.1", "title": "Кто как голос подаёт?", "tasks": [{"id": "7.1.01", "question": "Что делает корова?", "answer": "Мычит"}, {"id": "7.1.02", "question": "Что делает лошадь?", "answer": "Ржёт"}, {"id": "7.1.03", "question": "Что делает свинья?", "answer": "Хрюкает"}, {"id": "7.1.04", "question": "Что делает овца?", "answer": "Блеет"}, {"id": "7.1.05", "question": "Что делает коза?", "answer": "Мекает"}, {"id": "7.1.06", "question": "Что делает курица?", "answer": "Кудахчет"}, {"id": "7.1.07", "question": "Что делает петух?", "answer": "Кукарекает"}, {"id": "7.1.08", "question": "Что делает утка?", "answer": "Крякает"}, {"id": "7.1.09", "question": "Что делает гусь?", "answer": "Гогочет"}, {"id": "7.1.10", "question": "Что делает индюк?", "answer": "Кулдыкает"}, {"id": "7.1.11", "question": "Что делает кошка?", "answer": "Мяукает"}, {"id": "7.1.12", "question": "Что делает собака?", "answer": "Лает"}]}, {"id": "7.2", "title": "Рождественские хлопоты", "tasks": [{"id": "7.2.01", "question": "Фермер + украшать ёлку", "answer": "Украшал"}, {"id": "7.2.02", "question": "Фермерша + украшать ёлку", "answer": "Украшала"}, {"id": "7.2.03", "question": "Дети + украшать ёлку", "answer": "Украшали"}, {"id": "7.2.04", "question": "Кот + спать", "answer": "Спал"}, {"id": "7.2.05", "question": "Кошка + спать", "answer": "Спала"}, {"id": "7.2.06", "question": "Котята + спать", "answer": "Спали"}, {"id": "7.2.07", "question": "Козлёнок + прыгать", "answer": "Прыгал"}, {"id": "7.2.08", "question": "Коза + прыгать", "answer": "Прыгала"}, {"id": "7.2.09", "question": "Козлята + прыгать", "answer": "Прыгали"}, {"id": "7.2.10", "question": "Солнце + светить", "answer": "Светило"}, {"id": "7.2.11", "question": "Свеча + гореть", "answer": "Горела"}, {"id": "7.2.12", "question": "Фонарики + гореть", "answer": "Горели"}]}, {"id": "7.3", "title": "Куда отправились животные?", "tasks": [{"id": "7.3.01", "question": "Кот шёл и оказался внутри дома", "answer": "Вошёл"}, {"id": "7.3.02", "question": "Кот шёл и оказался снаружи дома", "answer": "Вышел"}, {"id": "7.3.03", "question": "Коза шла и приблизилась к ёлке", "answer": "Подошла"}, {"id": "7.3.04", "question": "Коза шла и удалилась от ёлки", "answer": "Отошла"}, {"id": "7.3.05", "question": "Лошадь шла вокруг снеговика", "answer": "Обошла"}, {"id": "7.3.06", "question": "Корова шла через дорогу", "answer": "Перешла"}, {"id": "7.3.07", "question": "Собака бежала к фермеру", "answer": "Подбежала"}, {"id": "7.3.08", "question": "Собака бежала от фермера", "answer": "Отбежала"}, {"id": "7.3.09", "question": "Птица летела и оказалась внутри сарая", "answer": "Влетела"}, {"id": "7.3.10", "question": "Птица летела и оказалась снаружи сарая", "answer": "Вылетела"}, {"id": "7.3.11", "question": "Кролик прыгнул через сугроб", "answer": "Перепрыгнул"}, {"id": "7.3.12", "question": "Кот прыгнул на скамейку", "answer": "Запрыгнул"}]}]}]};
+// Direction by location: coop, rabbitry, pigsty, shed, barn, dairy, farmhouse.
+const approvedDirectionByStop=[0,1,6,5,4,2,3];
+const approvedTaskExclusions={"excludedExercises": ["2.3", "3.2", "4.3", "7.3"], "excludedTasks": ["2.2.08", "2.2.09", "3.1.03", "3.1.04", "3.1.05", "3.1.07", "3.1.11", "3.3.03", "3.3.06", "3.3.08", "5.2.02", "5.2.06", "5.2.09", "5.3.04", "5.3.05", "5.3.12", "7.1.01", "7.1.02", "7.1.04", "7.1.05", "7.1.09", "7.1.10", "6.1.06", "6.1.08", "6.2.09", "6.2.12", "6.3.03", "6.3.04", "6.3.08", "6.3.09", "6.3.12"], "note": "Исключения по согласованию пользователя. Исходные вопросы и ответы сохранены без изменений."};
+const approvedTaskOverrides={"7.2.01": {"answer": "Украшает"}, "7.2.02": {"answer": "Украшает"}, "7.2.03": {"answer": "Украшают"}, "7.2.04": {"answer": "Спит"}, "7.2.05": {"answer": "Спит"}, "7.2.06": {"answer": "Спят"}, "7.2.07": {"answer": "Прыгает"}, "7.2.08": {"answer": "Прыгает"}, "7.2.09": {"answer": "Прыгают"}, "7.2.10": {"answer": "Светит"}, "7.2.11": {"answer": "Горит"}, "7.2.12": {"answer": "Горят"}};
 function prepareLocationTasks(s){
- s.questionsPerTask=questionsPerTask();
- if(s===stops[2]){preparePigTasks();return;}
- if(s===stops[5]){prepareDairyTasks(s);return;}
- // Preserve the existing exercises in locations whose new content is not yet supplied.
- s.baseQuiz ||= s.quiz.slice();
- s.baseHints ||= (taskHints[s.name]||[]).slice();
- s.quiz=[];s.taskTitles=[];taskHints[s.name]=[];
- for(let type=0;type<3;type++){
- const indices=[];while(indices.length<s.questionsPerTask)indices.push(...shuffled(s.baseQuiz.map((_,i)=>i)));
- for(let i=0;i<s.questionsPerTask;i++){
-  const index=indices[i];
-  s.quiz.push(s.baseQuiz[index]);s.taskTitles.push(s.title);
-  taskHints[s.name].push(s.baseHints[index]||'');
- }
- }
-}
-function preparePigTasks(){
- const count=stops[2].questionsPerTask||questionsPerTask();
- const forms=Object.keys(possessiveWords);
- const words=shuffled(forms.flatMap(form=>possessiveWords[form].map(word=>({word,form}))));
- stops[2].quiz=[];stops[2].taskTitles=[];taskHints['Хлев']=[];
- const add=(q,title,hint)=>{stops[2].quiz.push(q);stops[2].taskTitles.push(title);taskHints['Хлев'].push(hint);};
- for(let i=0;i<count;i++){
-  const {word,form}=words[i];
-  add([word,'Выбери подходящее слово.',[form,...forms.filter(f=>f!==form)]],'Назови правильно',`Скажи: «${form} ${word}».`);
- }
- for(let i=0;i<count;i++){
-  const form=forms[i%3],other=shuffled(forms.filter(f=>f!==form))[0];
-  const matching=shuffled(possessiveWords[form]).slice(0,3),outsider=shuffled(possessiveWords[other])[0];
-  add(['','Что не подходит? Найди одно лишнее слово.',[outsider,...matching]],form,`Три слова сочетаются со словом «${form}». Найди четвёртое.`);
- }
- const correctionWords=shuffled(words);
- for(let i=0;i<count;i++){
-  const {word,form}=correctionWords[i],wrong=shuffled(forms.filter(f=>f!==form))[0];
-  add(['',`Исправь ошибку: «Это ${wrong} ${word}».`,[`Это ${form} ${word}.`,...forms.filter(f=>f!==form).map(f=>`Это ${f} ${word}.`)]],'Исправь ошибку',`Скажи: «Это ${form} ${word}».`);
+ const direction=approvedFarmTasks.directions[approvedDirectionByStop[stops.indexOf(s)]];
+ s.questionsPerTask=questionsPerTask();s.quiz=[];s.taskTitles=[];s.taskIds=[];s.taskGroups=[];s.approvedOral=true;
+ taskHints[s.name]=[];
+ for(const exercise of direction.exercises){
+  if(approvedTaskExclusions.excludedExercises.includes(exercise.id))continue;
+  const selected=shuffled(exercise.tasks.filter(task=>!approvedTaskExclusions.excludedTasks.includes(task.id))).slice(0,s.questionsPerTask);
+  if(!selected.length)continue;
+  s.taskGroups.push({id:exercise.id,start:s.quiz.length,count:selected.length});
+  for(const originalTask of selected){
+   const task={...originalTask,...approvedTaskOverrides[originalTask.id]};
+   s.quiz.push(['',task.question,[task.answer]]);s.taskTitles.push(exercise.title);s.taskIds.push(task.id);
+   taskHints[s.name].push(task.answer);
+  }
  }
 }
 function taskProgress(){
- const count=openStop.questionsPerTask||questionsPerTask();
- return {count,type:Math.floor(round/count),index:round%count,last:(round+1)%count===0};
+ const type=openStop.taskGroups.findIndex(group=>round>=group.start&&round<group.start+group.count);
+ const group=openStop.taskGroups[type];
+ return {count:group.count,type,index:round-group.start,last:round===group.start+group.count-1};
 }
 const question=()=>openStop.quiz[round];
 function pigFeedIllustration(kind){
@@ -12152,6 +12099,19 @@ function updateQuestionProgress(answered){
  $('taskProgress').setAttribute('aria-valuenow',String(completed));
  $('taskProgressFill').style.width=`${completed/progress.count*100}%`;
 }
+const vocabularyIllustrations={'трактор': 1, 'корова': 2, 'молоко': 3, 'петух': 4, 'лошад': 5, 'яйцо': 6, 'конь': 7, 'овц': 8, 'сено': 9, 'сарай': 10, 'куриц': 11, 'ведро': 12, 'кролик': 13, 'лопат': 14, 'поле': 15, 'инвентар': 16, 'лейк': 17, 'зерно': 18, 'урожай': 19, 'телег': 20, 'корыто': 21, 'забор': 22, 'грядк': 23, 'пугало': 24, 'поросёнок': 25, 'бык': 26, 'свинья': 27, 'коз': 28, 'яблок': 29, 'гнездо': 30, 'клюкв': 31, 'сок из яблок': 32, 'каша из молока': 33, 'горох': 34, 'малин': 35, 'котлет': 36, 'омлет': 37, 'пюре': 38, 'капуст': 39, 'морков': 40, 'тыквен': 41, 'творог': 42, 'сковород': 43, 'ложк': 44, 'тест': 45, 'чайник': 46, 'хлеб': 47, 'кувшин': 48, 'лимон': 49, 'морожен': 50, 'сахар': 51, 'нож': 52, 'перец': 53, 'цыплёнок': 54, 'тарелк': 55, 'суп': 56};
+function illustrationForQuestion(art,prompt){
+ const text=(String(art||'')+' '+String(prompt||'')).toLocaleLowerCase('ru');
+ const match=Object.keys(vocabularyIllustrations).sort((a,b)=>b.length-a.length).find(key=>text.includes(key));
+ return match?vocabularyIllustrations[match]:0;
+}
+function renderQuestionArt(art,prompt){
+ const box=$('art');box.replaceChildren();box.classList.remove('shelf-art');
+ if(String(art).startsWith('@pig-')){box.append(pigFeedIllustration(String(art).slice(5)));return;}
+ const n=illustrationForQuestion(art,prompt);
+ if(n){const img=document.createElement('img');img.className='vocabulary-art';img.src=`assets/vocabulary/${String(n).padStart(2,'0')}.png`;img.alt='';img.setAttribute('aria-hidden','true');box.append(img);return;}
+ box.textContent=art||'';
+}
 function renderQuestion(){
  const [art,prompt,answers,shelf]=question();solved=false;
  $('art').classList.toggle('task-word',openStop===stops[2]&&taskProgress().type===0);
@@ -12163,7 +12123,7 @@ function renderQuestion(){
  $('dots').replaceChildren();
  const progress=taskProgress();
  updateQuestionProgress(0);
- for(let i=0;i<3;i++){const dot=document.createElement('span');dot.className='dot '+(i<progress.type?'on':i===progress.type?'cur':'');dot.setAttribute('aria-label',`Задание ${i+1}`);$('dots').append(dot);}
+ for(let i=0;i<openStop.taskGroups.length;i++){const dot=document.createElement('span');dot.className='dot '+(i<progress.type?'on':i===progress.type?'cur':'');dot.setAttribute('aria-label',`Задание ${i+1}`);$('dots').append(dot);}
  $('answers').replaceChildren();
  if(shelf){
   $('art').classList.add('shelf-art');
@@ -12172,13 +12132,14 @@ function renderQuestion(){
   $('art').replaceChildren(furniture,item);
  }else $('art').classList.remove('shelf-art');
  for(const option of shuffled(answers)){
-  const button=document.createElement('button');button.textContent=option;button.className='opt';
+  const button=document.createElement('button');button.className='opt';
+  button.textContent=openStop.approvedOral?'Ответ произнесён':option;
   button.onclick=()=>{
    if(solved)return;
    const valid=option===answers[0];
    if(shelf){const positions={'У полки':'side','На полке':'top','Под полкой':'below'};$('shelfItem').dataset.position=positions[option];}
    button.classList.remove('bad');void button.offsetWidth;button.classList.add(valid?'good':'bad');
-   $('feedback').textContent=valid?'Верно! Скажи ответ вслух.':'Попробуй ещё раз.';
+   $('feedback').textContent=valid?(openStop.approvedOral?'Ответ отмечен.':'Верно! Скажи ответ вслух.'):'Попробуй ещё раз.';
    if(sfx)tone(valid?740:259,.22);
    if(valid){
     solved=true;updateQuestionProgress(1);if(progress.last){placeParcelItem(progress.type);if(roomProps[progress.type])roomProps[progress.type].visible=true;}for(const b of $('answers').children)b.disabled=true;
@@ -12559,7 +12520,7 @@ function updateRoom(dt){
   }
    if(!taskStage){
     const taskSpot=station===stops[3]?{x:workshopTaskSpot.x*roomScale,z:workshopTaskSpot.z*roomScale}:workSpot;
-    roomNear=indoorTasksEnabled&&!station.roomKind&&roomLevel<.25&&Math.hypot(roomX-taskSpot.x,roomZ-taskSpot.z)<1.18;
+    roomNear=indoorTasksEnabled&&(station!==stops[3]||workshopTasksEnabled)&&(station!==stops[4]||barnTasksEnabled)&&!station.roomKind&&roomLevel<.25&&Math.hypot(roomX-taskSpot.x,roomZ-taskSpot.z)<1.18;
     show('deliver',roomNear);show('roomExit',!roomNear);
     if(roomNear)$('deliver').textContent='Начать задание';
    }else{roomNear=false;show('deliver',false);show('roomExit',false);}
@@ -12575,7 +12536,7 @@ function updateRoom(dt){
 function guide(){
  const eligible=[...active.filter(s=>!done.has(s)),...explorables];
  const closest=eligible.reduce((best,s)=>!best||Math.hypot(s.x-x,s.z-z)<Math.hypot(best.x-x,best.z-z)?s:best,null);
- near=closest&&Math.hypot(closest.x-x,closest.z-z)<3.65?closest:null;
+ near=closest&&!closest.temporarilyClosed&&Math.hypot(closest.x-x,closest.z-z)<3.65?closest:null;
  show('deliver',!!near);if(near)$('deliver').textContent='Войти';
  if(near&&$('deliver').title!=='Пробел'){
   $('deliver').title='Пробел';$('deliver').setAttribute('aria-keyshortcuts','Space');
