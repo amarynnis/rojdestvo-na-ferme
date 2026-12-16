@@ -382,6 +382,10 @@ html,body{background:#233c60}
 #dialog .diminutive-card{transition:transform .45s ease,border-color .2s,background .2s}
 #dialog .diminutive-card .many-pictures{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;width:100%;height:min(24vh,195px);gap:2px;flex:1;min-height:0}
 #dialog .diminutive-card .many-pictures .vocabulary-art{width:30%;height:46%;flex:none;min-height:0}
+#dialog .opt.stage-control{width:72px;height:72px;padding:0;display:grid;place-items:center;margin:auto;font-size:43px;line-height:1;border-radius:22px}
+#victoryConfetti{position:fixed;inset:0;z-index:101;pointer-events:none;overflow:hidden}
+#victoryConfetti i{position:absolute;top:-8%;width:10px;height:18px;border-radius:2px;animation:confettiFall 3.2s ease-in forwards;opacity:.95}
+@keyframes confettiFall{to{transform:translate3d(var(--drift),115vh,0) rotate(760deg);opacity:0}}
 #dialog .diminutive-card span{font-size:clamp(20px,3vw,34px);font-weight:800;color:#31533e;line-height:1.15;text-align:center}
 #dialog .food-art .food-left,#dialog .food-art .food-right,#dialog .food-art .food-plus{transition:transform .55s ease,opacity .45s ease}
 #dialog .food-art.food-mixing .food-left{transform:translateX(65px)}
@@ -464,11 +468,13 @@ html,body{background:#233c60}
 <div id="routeBox" class="hidden"><button id="map" class="hb ic" aria-label="Куда везти груз" aria-expanded="false"><svg class="control-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0ZM12 2v2m10 8h-2m-8 10v-2M2 12h2m11.5-3.5-2 5-5 2 2-5Z"/></svg></button><div id="routeList" class="hidden"></div></div>
 <div id="dpad" class="hidden"><button class="u" data-dir="up" aria-label="Вперёд">↑</button><button class="l" data-dir="left" aria-label="Налево">←</button><button class="rr" data-dir="right" aria-label="Направо">→</button><button class="d" data-dir="down" aria-label="Назад">↓</button></div>
 <div id="guide" class="hidden"></div><button id="roomExit" class="hb hidden" aria-keyshortcuts="Space Escape" title="Пробел или Esc">Выйти</button><div id="roomName" class="hidden"></div><button id="deliver" class="hb hidden"></button>
+<div id="homeLockNotice" class="hidden" role="status" style="position:fixed;left:50%;bottom:18%;transform:translateX(-50%);z-index:61;max-width:min(86vw,440px);padding:16px 21px;border:3px solid #e6ca82;border-radius:20px;background:#28453d;color:#fff4d9;text-align:center;font-size:clamp(17px,2.4vw,25px);font-weight:800;box-shadow:0 10px 24px #172a2370">Выполни все доставки и возвращайся за рождественским чудом</div>
 <aside id="fairNotice" class="hidden" role="status"><svg class="hourglass" viewBox="0 0 36 42" aria-hidden="true"><path d="M7 5h22M7 37h22M9 6c0 8 2 11 9 15-7 4-9 7-9 15m18-30c0 8-2 11-9 15 7 4 9 7 9 15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M12 11h12l-6 7zm0 22 6-6 6 6z" fill="currentColor"/><circle cx="18" cy="24" r="1" fill="currentColor"/></svg><strong>Игра «Новогодняя ярмарка»</strong><span class="notice-status">скоро будет доступна</span></aside><div id="sceneFade" class="hidden" aria-hidden="true"></div><div id="deliveredCargo" class="hidden" role="status"></div><div id="taskBackdrop" class="hidden"></div><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="taskTitle" class="hidden">
 <div class="tasktop"><button id="hintToggle" class="hb ic" type="button" aria-label="Показать подсказку" title="Показать подсказку" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="eye-shape" d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button><button id="close" class="hb ic" aria-label="Вернуться на ферму">×</button></div>
 <div class="task-content"><h2 id="taskTitle" class="dtitle"></h2><p id="taskInstruction" class="task-instruction"></p><div id="taskProgress" role="progressbar" aria-label="Выполненные вопросы текущего задания" aria-valuemin="0" aria-valuenow="0"><div id="taskProgressFill"></div></div><div id="dots" class="dots"></div><div class="dbody"><div class="art" id="art" aria-hidden="true"></div><p class="sent" id="prompt"></p><p id="taskHint" class="task-hint hidden" role="note"></p><div class="opts" id="answers"></div></div><div id="feedback" class="dhint" role="status"></div><button id="next" class="btn primary hidden">Дальше</button></div></section>
 <dialog id="exit" class="wcard"><h2 style="font-size:30px">Вернуться в меню?</h2><p>Если выбрать «Меню», доставки начнутся заново.</p><form method="dialog" class="wbtns"><button class="btn primary" value="stay" autofocus>Остаться</button><button class="btn alt" value="leave">Меню</button></form></dialog>
-<div id="win" class="hidden"><div class="wcard"><h2>С праздником!</h2><p>Все гостинцы на месте. Ферма готова к Рождеству!</p><div class="wbtns"><button class="btn primary" id="again">Играть ещё раз</button><button class="btn alt" id="winMenu">В меню</button></div></div></div>
+<div id="win" class="hidden"><div class="wcard"><h2>Молодец!</h2><p>Все доставки выполнены. С Новым годом и Рождеством!</p><div class="wbtns"><button class="btn primary" id="again">Играть ещё раз</button><button class="btn alt" id="winMenu">В меню</button></div></div></div>
+<div id="victoryConfetti" aria-hidden="true"></div>
 </main>
 <script>
 /**
@@ -481,10 +487,10 @@ html,body{background:#233c60}
 </script>
 <script>
 const stops=[
- {name:'Курятник',animal:'курица',icon:'🌾',routeIcon:'🐔',cargo:'Зерновая смесь для кур',mode:'phrases',title:'Мой, моя, моё',quiz:[]},
- {name:'Кроличий домик',animal:'кролик',icon:'🥕',routeIcon:'🐇',cargo:'Сено и морковь для кроликов',mode:'words',title:'Предлоги',taskDirectionIndex:8,quiz:[]},
- {name:'Хлев',animal:'поросёнок',icon:'🐖',routeIcon:'🐖',cargo:'Кормовая свёкла и тыква',mode:'phrases',title:'Мой, моя, моё',quiz:[]},
- {name:'Сарай',animal:'собака',icon:'🧵',routeIcon:'🧰',cargo:'Гвозди и прочная верёвка',mode:'phrases',title:'Уборка в сарае',quiz:[]},
+ {name:'Курятник',animal:'курица',icon:'🌾',routeIcon:'🐔',cargo:'Зерно для кур',mode:'phrases',title:'Мой, моя, моё',quiz:[]},
+ {name:'Кроличий домик',animal:'кролик',icon:'🥕',routeIcon:'🐇',cargo:'Морковь для кроликов',mode:'words',title:'Предлоги',taskDirectionIndex:8,quiz:[]},
+ {name:'Хлев',animal:'поросёнок',icon:'🐖',routeIcon:'🐖',cargo:'Тыква для животных',mode:'phrases',title:'Мой, моя, моё',quiz:[]},
+ {name:'Сарай',animal:'собака',icon:'🔨',routeIcon:'🔨',cargo:'Инструменты',mode:'phrases',title:'Уборка в сарае',quiz:[]},
  {name:'Амбар',animal:'корова',icon:'🪥',routeIcon:'🐄',cargo:'Щётки для ухода за лошадьми',mode:'words',title:'Мамы и детёныши',quiz:[]},
  {name:'Пекарня и сыроварня',animal:'коза',icon:'🫙',routeIcon:'🧀',cargo:'Дрожжи и сырная закваска',mode:'words',title:'Назови ласково',quiz:[]},
  {name:'Дом фермера',animal:'кот',icon:'⭐',routeIcon:'🏡',cargo:'Звезда для ёлочки',mode:'phrases',title:'Чей подарок?',quiz:[]},
@@ -1201,7 +1207,7 @@ const parcelSlots=[
  [-.48,.715,-.71],[-.05,.715,-.71],[-.48,.715,-.31],[-.05,.715,-.31],
  [-.46,1.015,-.70],[-.02,1.015,-.70],[-.45,1.015,-.30],[-.02,1.015,.11]
 ];
-const cartonColors=[0xc4a17a,0xa47953,0xcfb08b,0x9b7555,0xd6b99a,0xb58a64,0xbd9875,0xc58d48];
+const cartonColors=[0xc4a17a,0xa47953,0xcfb08b,0x9b7555,0xd6b99a,0xb58a64,0xbd9875,0xc83f54];
 const cartonTape=0xd9bd7a;
 function tapedCarton(parent,color,w,h,d){
  const body=box(parent,color,0,0,0,w,h,d);
@@ -1214,6 +1220,7 @@ const parcels=stops.map((_,i)=>{
  const p=group(cart,...parcelSlots[i]);
  const carton=group(p,0,.144,0);
  tapedCarton(carton,cartonColors[i],.36,.288,.35);
+ if(i===7){box(carton,0xf5d36f,0,.149,0,.065,.012,.37);box(carton,0xf5d36f,0,.149,0,.37,.012,.065);for(const side of [-1,1])orb(carton,0xf5d36f,side*.075,.18,0,.08,.04,.045);orb(carton,0xb47b42,0,.18,.025,.025,.025,.022);}
  return p;
 });
 function chicken(parent,coat){
@@ -7914,6 +7921,7 @@ function furnishFarmhouse(){
   }
  }
  [0x30563b,0x416b47,0x527a50].forEach((tone,i)=>repeated(christmas,ball,tone,needles[i]));
+ const ornamentStart=christmas.children.length;
  const lights=new THREE.MeshBasicMaterial({color:0xffbd28});
  const wire=[];
  for(let i=0;i<=150;i++){
@@ -7938,6 +7946,8 @@ function furnishFarmhouse(){
   }
   mesh(tinsel,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),18,.0038,4,false),silver,0,0,0,1,1,1);
  }
+ christmas.userData.decorations=christmas.children.slice(ornamentStart);
+ christmas.userData.decorations.forEach(part=>part.visible=false);
  // The star arrives in the lamb's delivery box and is placed after the task.
 
  for(const [x,z,w,h,color] of [[.44,.46,.37,.26,0xa54a40],[-.40,.40,.34,.33,0xc3a573],[.12,.68,.26,.20,0x5a7658],[-.65,-.10,.28,.23,0x4f7f9b],[.65,.18,.25,.34,0x9e3d53],[-.16,-.55,.33,.23,0xc7a45e],[.35,-.52,.23,.32,0x527962],[-.56,.63,.24,.18,0x9e607a]]){
@@ -9933,6 +9943,7 @@ function organizeWorkshopInterior(){
  // Larger hand tools on a dedicated board, not loose on the floor.
  const tools=group(root,-6.16,0,-2.805);tools.rotation.y=Math.PI/2;tools.name='wall mounted construction and garden tools';
  box(tools,wood,0,1.63,0,1.92,1.82,.075);
+ woodenSign(tools,'ИНСТРУМЕНТЫ',0,2.66,.08,1.82,.31);
  for(const [i,x] of [-.72,-.24,.24,.72].entries()){
   box(tools,0xa48250,x,1.44,.10,.055,1.11,.055);
   box(tools,metal,x,1.86,.12,.09,.035,.12);
@@ -11277,7 +11288,7 @@ function unpackingParcel(parent,index,inHands=false){
   const leaf=orb(pumpkin,0x6f9344,.087,.427,.012,.095,.025,.048);leaf.rotation.z=-.25;
   pumpkin.scale.setScalar(1.02);
  }else if(index===3){
-  const nails=item(0,0);for(let j=0;j<6;j++){const x=(j-2.5)*.045;box(nails,0x9baba7,x,.10,0,.012,.13,.012);box(nails,0x687670,x,.17,0,.032,.012,.032);}
+  const toolbox=item(0,0);toolbox.name='toolbox delivered to shed floor';box(toolbox,0xb94540,0,.12,0,.42,.20,.25);box(toolbox,0xf0c566,0,.225,0,.44,.036,.27);for(const x of [-.12,.12])box(toolbox,0x555f60,x,.29,0,.035,.12,.028);box(toolbox,0x555f60,0,.34,0,.28,.035,.028);
  }else if(index===4){
   const brush=item(0,0);brush.name='horse grooming brush from delivery box';brush.rotation.y=-.23;
   orb(brush,0x49302a,0,.14,0,.26,.055,.16);
@@ -11289,12 +11300,13 @@ function unpackingParcel(parent,index,inHands=false){
   const strap=mesh(brush,new THREE.TorusGeometry(.13,.018,8,24,Math.PI),0x242526,0,.20,0,1,1,1);strap.rotation.x=Math.PI/2;
   orb(brush,0xaab5b4,0,.202,-.01,.024,.009,.024);
  }else if(index===5){
-  const bag=item(0,0);box(bag,0xd5b67d,0,.13,0,.23,.24,.10);box(bag,0x8d714a,0,.22,.053,.16,.025,.004);box(bag,0xf4e8c6,0,.13,.055,.17,.12,.004);
+  const bag=item(-.10,0);bag.name='yeast packet for baker';box(bag,0xd5b67d,0,.13,0,.20,.24,.10);box(bag,0x8d714a,0,.22,.053,.16,.025,.004);box(bag,0xf4e8c6,0,.13,.055,.16,.12,.004);
+  const starter=item(.13,0);starter.name='cheese culture jar for baker';mesh(starter,new THREE.CylinderGeometry(.075,.075,.19,16),0xe8e8d7,0,.13,0,1,1,1);mesh(starter,new THREE.CylinderGeometry(.083,.083,.045,16),0x6a8566,0,.235,0,1,1,1);
  }else if(index===6){
   const star=item(0,0);star.name='farmhouse tree star from delivery box';
   festiveStar(star,0,.19,0,.21);
  }else{
-  const gifts=item(0,0);for(const [x,y,z,tone] of [[-.10,.10,0,0xc64e54],[.10,.10,0,0x4d8c6b],[0,.27,0,0x527eae]]){box(gifts,tone,x,y,z,.17,.16,.16);box(gifts,0xf3d477,x,y,z+.083,.035,.16,.005);box(gifts,0xf3d477,x,y+.08,z,.19,.025,.18);}
+  const gift=item(0,0);gift.name='wrapped Christmas present for storage shelf';box(gift,0xc94356,0,.16,0,.32,.28,.28);box(gift,0xf3d477,0,.16,.145,.05,.29,.012);box(gift,0xf3d477,0,.31,0,.34,.025,.30);ribbonBow(gift,0,.34,0,.20,0xf3d477);
  }
  return {root,flaps,ribbon,contents,items,started:0};
 }
@@ -11316,7 +11328,7 @@ function animateUnpacking(time){
 }
 const workSpot={x:0,z:-1.9};
 const workshopTaskSpot={x:3.55,z:-4.15};
-const farmhouseTaskSpot={x:-4.72,z:4.42};
+const farmhouseTaskSpot={x:-5.05,z:4.82};
 function taskSpotForStation(stop=station){
  const index=stops.indexOf(stop);
  return index===3?{x:workshopTaskSpot.x*roomScale,z:workshopTaskSpot.z*roomScale}:index===6?farmhouseTaskSpot:index===4?{x:0,z:-4.55}:index===7?{x:0,z:2.1}:workSpot;
@@ -11326,7 +11338,7 @@ function isInsideTaskCircle(stop=station){
  if(!stop||state!=='room'||station!==stop||roomLevel>=.25)return false;
  if(stop.roomKind&&!['storage','hay'].includes(stop.roomKind))return false;
  workZone.zone.getWorldPosition(taskCircleWorldPosition);
- return Math.hypot(roomX-taskCircleWorldPosition.x,roomZ-taskCircleWorldPosition.z)<1.18;
+ return Math.hypot(roomX-taskCircleWorldPosition.x,roomZ-taskCircleWorldPosition.z)<1.55;
 }
 const workZone=activityZone(indoors,workSpot.x,workSpot.z,.88);
 workZone.outer.material.opacity=.44;
@@ -11512,7 +11524,7 @@ function buildRoom(s){
  if(index===1)roomFurniture.push([-.22,-5.12,1.96,1.25],[-3.58,-2.42,.68,.55],[3.74,.07,.68,.55],[-4.45,-3.65,.72,.86],[-4.45,-.95,.72,.86],[-4.45,1.75,.72,.86],[2.72,4.34,.38,.98],[2.72,3.28,.53,.63],[-2.78,3.35,.48,.56],[4.74,-.05,1.35,.62]);
 
  if(index===4)roomFurniture.push([-4.28,-.585,2.22,5.53],[4.28,-.585,2.22,5.53]);
- if(index===7)roomFurniture.push(...[-1,1].map(side=>[side*storageRack.x,storageRack.z,storageRack.depth/2+.055,storageRack.width/2+.06]),[0,-5.60,3.06,.54],[3.55,-1.05,.96,.78]);
+ if(index===7)roomFurniture.push(...[-1,1].map(side=>[side*storageRack.x,storageRack.z,storageRack.depth/2+.055,storageRack.width/2+.06]),[0,-5.60,3.06,.54],[-3.15,1.15,.96,.78]);
  if(index===7)roomFurniture.push([storageFreezer.x,storageFreezer.z,storageFreezer.depth/2+.068,storageFreezer.width/2+.045]);
  if(index===7)roomFurniture.push([storageCabinet.x,storageCabinet.z,storageCabinet.depth/2+.068,storageCabinet.width/2+.06]);
  if(index===6)roomFurniture.push([.64,-5.04,1.80,.58],[.64,-3.20,.83,.47],
@@ -12043,17 +12055,22 @@ function start(){
  x=farmSpawn.x;z=farmSpawn.z;yaw=camYaw=orbitYaw=farmSpawn.heading;camLift=orbitLift=0;cameraZoom=1;state='play';station=null;clearControls();syncMusic();
  resetCameraFollow(x,z);
  farmIntroStart=null;
- show('menu',false);show('win',false);setRoomHUD(false);visibleGame.forEach(id=>show(id,true));setRoute(false);updateUI();$('gl').focus();
+ show('menu',false);show('win',false);show('homeLockNotice',false);setRoomHUD(false);visibleGame.forEach(id=>show(id,true));setRoute(false);updateUI();$('gl').focus();
 }
 function menu(){
  setRoomHUD(false);setRoute(false);
  state='menu';farmIntroStart=null;taskStage=null;solved=false;clearControls();cancelSpeech();syncMusic();
- show('taskBackdrop',false);show('dialog',false);show('deliver',false);show('win',false);visibleGame.forEach(id=>show(id,false));show('menu',true);$('play').focus();
+ show('taskBackdrop',false);show('dialog',false);show('deliver',false);show('win',false);show('homeLockNotice',false);visibleGame.forEach(id=>show(id,false));show('menu',true);$('play').focus();
 }
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{
  mode=b.dataset.mode;for(const choice of document.querySelectorAll('[data-mode]')){const sel=b===choice;choice.classList.toggle('sel',sel);choice.setAttribute('aria-pressed',sel);}
 };
 $('play').onclick=start;$('again').onclick=start;$('winMenu').onclick=menu;
+function celebrateDeliveries(){
+ const field=$('victoryConfetti');field.replaceChildren();const colors=['#f5cb5b','#dc5b56','#61b599','#6ca9d0','#f5e7bb'];
+ for(let i=0;i<65;i++){const bit=document.createElement('i');bit.style.left=(i*41%97)+'%';bit.style.background=colors[i%colors.length];bit.style.animationDelay=(i%13)*.075+'s';bit.style.setProperty('--drift',((i*37)%140-70)+'px');field.append(bit);}
+ if(sfx)for(const [i,note] of [523,659,784,1047,784,1047].entries())setTimeout(()=>tone(note,.28),i*210);
+}
 $('btnMenu').onclick=()=>{if(state==='play'||state==='room'||state==='task'){clearControls();$('exit').returnValue='';$('exit').showModal();}};
 $('exit').addEventListener('close',()=>{if($('exit').returnValue==='leave')menu();});
  function selectStop(s){if(s!==target)guidedRoute=null;target=s;setRoute(false);updateUI();updateRouteGuide();}
@@ -12147,11 +12164,14 @@ function updateTransition(dt){
  if(progress===1){sceneChange=null;show('sceneFade',false);}
 }
 const locationsUnderDevelopment=false;
+const farmhouseReady=()=>stops.every(stop=>stop===stops[6]||done.has(stop));
 function enterRoom(s){
+ if(s===stops[6]&&!farmhouseReady()){show('homeLockNotice',true);return;}
  if(locationsUnderDevelopment||state!=='play'||!s||s.temporarilyClosed||done.has(s))return;
  transitionTo(()=>openRoom(s));
 }
 function openRoom(s){
+ if(s===stops[6]&&!farmhouseReady()){show('homeLockNotice',true);return;}
  if(state!=='play'||!s||s.temporarilyClosed||done.has(s))return;
  station=s;roomProps=[];
  taskStage=null;taskCameraFocus=0;placementAnimations=[];pendingParcelStep=null;carriedCardboard.visible=true;
@@ -12200,7 +12220,7 @@ function setCarriedCartonOpen(open){
  for(const item of placedParcel.items)item.visible=true;
 }
 function begin(s){
- if(sceneChange||state!=='room'||taskStage||s!==station||(!roomNear&&!isInsideTaskCircle(s)))return;
+ if(sceneChange||state!=='room'||taskStage||s!==station)return;
  roomNear=true;
  prepareLocationTasks(s);
  carriedParcel.visible=true;carriedCardboard.visible=false;
@@ -12209,7 +12229,7 @@ function begin(s){
   for(const flap of placedParcel.flaps)flap.mesh.rotation.set(0,0,0);
   for(const item of placedParcel.items)item.visible=true;
  }
- $('deliveredCargo').textContent=s.icon+' '+s.cargo;show('deliveredCargo',false);
+ $('deliveredCargo').textContent='Открываем коробку…';show('deliveredCargo',true);
  state='room';clearControls();openStop=s;round=0;hintsVisible=false;taskStage='unpacking';taskStageStarted=clock;taskCameraFocus=0;
  show('deliver',false);show('dpad',false);setRoomHUD(false);roomNear=false;
  show('taskBackdrop',false);show('dialog',false);
@@ -12295,6 +12315,30 @@ function illustrationForQuestion(art,prompt){
 function farmAnimalCardSVG(kind){
  const shadow='<ellipse cx="120" cy="169" rx="88" ry="7" fill="#574332" opacity=".18"/>';
  const shell=body=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">'+shadow+body+'</svg>';
+ if(kind==='cow'||kind==='bull')return shell('<path d="M190 70q26-5 30 18l5 39q4 11 11 13" fill="none" stroke="#5d342b" stroke-width="4" stroke-linecap="round"/><path d="M231 135q11 7 6 18-11-3-13-12" fill="#5d342b"/>'+
+  '<path d="M77 119l-5 42h13l9-38m19-3-2 42h13l6-40m46-1 4 41h13l-3-42m19-22 9 63h13l-14-67" fill="#e6c6a4" stroke="#9f795e" stroke-width="2"/>'+
+  '<path d="M67 68q21-20 58-15l59 4q28 4 30 29l-4 35q-8 22-38 22l-69-2q-35-5-41-29Z" fill="#f2d9b8" stroke="#a68268" stroke-width="2"/>'+
+  '<path d="M106 58q28-16 46 2l-4 25q-23 13-38-2Zm45 50q29-24 52-7l5 18q-16 20-40 14Zm-66-14q15-9 23 5l-3 23q-15 6-24-9Z" fill="#a9503c"/>'+
+  (kind==='cow'?'<path d="M125 135q20-9 40 1l-5 13q-19 8-34-1Z" fill="#ed8e81"/><path d="M131 146v12m15-11v13m12-13v12" stroke="#cf625a" stroke-width="4" stroke-linecap="round"/>':'')+
+  '<path d="M73 56q-17-20-32-14-8 7 3 19 13 9 28 3Zm26-6q16-20 32-13 8 9-7 21l-25 2Z" fill="#f3d9b8" stroke="#a68268" stroke-width="2"/><path d="M69 56q-15-9-24-8 5 10 24 11m34-4q15-13 25-12-5 12-24 15" fill="#ef8170"/>'+
+  '<path d="M68 45q-9-18-5-24 7-5 11 2l9 23m16 0q9-22 17-22 6 3-5 24" fill="#53332d" stroke="#3b2523" stroke-width="2"/>'+
+  '<path d="M50 53q-14 8-15 27l-6 28q4 19 23 23 24-1 33-22l-1-32Q75 51 50 53Z" fill="#f2d9b8" stroke="#a68268" stroke-width="2"/><path d="M51 53q10-8 22 0l7 16q-10 12-22 8Z" fill="#a9503c"/><path d="M28 94q15-8 34 1l3 19q-17 20-39 3Z" fill="#b45b49" stroke="#854436" stroke-width="2"/><ellipse cx="38" cy="104" rx="3" ry="5" fill="#512b27"/><ellipse cx="55" cy="104" rx="3" ry="5" fill="#512b27"/><circle cx="48" cy="75" r="3.5" fill="#2d211f"/><path d="M61 78q10 3 15-2" stroke="#7a5141" stroke-width="2" fill="none"/>');
+ if(kind==='sheep'||kind==='ram')return shell('<path d="M69 117v44h13l7-42m24 1-1 41h13l4-40m48-2 3 42h13l-5-45m17-18 10 63h13l-14-68" fill="#5c3533" stroke="#4b302e" stroke-width="2"/>'+
+  '<path d="M80 53q20-15 40-6 18-15 36-3 21-9 33 8 24 1 25 22 21 15 7 31 5 24-17 26-11 20-33 12-19 14-38 1-21 10-36-5-25 1-32-18-19-9-11-27-12-22 8-35Z" fill="#f2d9b9" stroke="#d7b99b" stroke-width="3"/>'+
+  '<path d="M88 68q13-12 23-2m24-6q13-10 24 1m21 22q16-12 28 0m-113 21q14-11 24 0m23 22q14-10 27 1m23-18q14-10 24 1" fill="none" stroke="#d6b596" stroke-width="3" stroke-linecap="round"/>'+
+  '<path d="M65 61q-22-21-38-12-5 9 12 20l22 4Zm29-5q18-20 35-12 5 11-22 27Z" fill="#f3ddc1" stroke="#d7b99b" stroke-width="2"/><path d="M61 63 31 55q11 13 30 13m41-8 24-13q-4 15-24 18" fill="#ed8375"/>'+
+  (kind==='ram'?'<path d="M74 58q-20-8-19-26 1-17 17-17 13 3 11 17-2 11-11 14m27 6q0-20 12-29 14-7 20 7 2 14-18 20" fill="none" stroke="#a77a57" stroke-width="10" stroke-linecap="round"/>':'')+
+  '<path d="M55 60q-16 8-20 29l-1 25q10 21 30 19 23-4 29-25l-3-27Q79 58 55 60Z" fill="#b98872" stroke="#946958" stroke-width="2"/><path d="M31 99q17-7 33 3l3 17q-16 13-35 0Z" fill="#ad7a67"/><path d="M31 110q18-7 34 2" fill="none" stroke="#976b5b" stroke-width="2"/><circle cx="55" cy="84" r="3.5" fill="#3e2b29"/><ellipse cx="39" cy="113" rx="4.5" ry="3.5" fill="#563330"/><path d="M61 95q10 5 16-2" fill="none" stroke="#775449" stroke-width="2"/>');
+ if(kind==='rooster')return shell('<path d="M80 130v33m34-31v31m-45 0h24m12 0h23" fill="none" stroke="#e7822c" stroke-width="8" stroke-linecap="round"/>'+
+  '<path d="M144 82q12-43 38-52 18-6 36 11-30-8-42 17 20-22 44-5 10 8 14 29-35-20-55-3 32-5 44 31-37-22-59-4Z" fill="#394d3d" stroke="#304238" stroke-width="3"/><path d="M153 75q22-25 57-12 15 7 20 28-33-18-60-6Z" fill="#728453"/>'+
+  '<path d="M73 77q20-18 48-13l41 12q26 13 25 39-2 28-37 34l-57-4q-37-7-40-35Z" fill="#b36b36" stroke="#75492f" stroke-width="3"/><path d="M115 73q36-2 52 21 6 26-23 35l-23-8Z" fill="#de8b31"/><path d="M90 95q30-18 55 2-1 29-30 33-22-4-25-35Z" fill="#f4c985"/>'+
+  '<path d="M44 76q-17-17-10-37 5-10 16-10 5-16 20-17 16-1 19 13 16-5 23 7 3 14-13 21l-14 40-31 13Z" fill="#e87924" stroke="#a6592e" stroke-width="3"/><path d="M43 32q-10-21 3-25 12 3 13 16 6-19 20-14 10 7 3 23 14-10 24 0 5 13-10 21" fill="#d84a3b" stroke="#a43833" stroke-width="2"/>'+
+  '<path d="M33 59 8 68l24 7Z" fill="#f1c15d" stroke="#bd8935" stroke-width="2"/><path d="M36 77q-12 20 0 29 16-2 15-23" fill="#cd4239"/><circle cx="50" cy="53" r="4" fill="#242722"/><path d="M58 71q15 16 5 28" fill="none" stroke="#f09d38" stroke-width="4"/>');
+ if(kind==='cat')return shell('<path d="M183 118q39-28 31-63-4-15-16-9 13 34-17 55" fill="none" stroke="#7c7774" stroke-width="12" stroke-linecap="round"/><path d="M78 126v35h13l6-37m55 2 5 35h13l-2-41" fill="#787674" stroke="#56514f" stroke-width="2"/><path d="M63 87q13-25 43-27h51q30 4 34 29l-5 34q-19 22-64 19-45 1-59-22Z" fill="#7f7d7a" stroke="#56514f" stroke-width="3"/><path d="M60 67 52 28l29 23m11 1 32-27-1 48" fill="#827f7b" stroke="#56514f" stroke-width="3"/><path d="M60 61q-21 7-25 30-4 31 23 43 23 9 44-5 14-16 13-38-2-29-25-35Z" fill="#86827d" stroke="#56514f" stroke-width="3"/><path d="M53 43 57 31l14 18m23 0 23-19-3 35" fill="#e6aaa1"/><ellipse cx="51" cy="91" rx="5" ry="7" fill="#5b835e"/><ellipse cx="91" cy="91" rx="5" ry="7" fill="#5b835e"/><path d="M68 105h10l-5 6Z" fill="#d68f91"/><path d="M73 111q-9 9-18 2m18-2q8 9 17 2M42 110l-20-4m20 9-22 4m78-9 20-4m-20 9 22 4" fill="none" stroke="#4d4947" stroke-width="2" stroke-linecap="round"/>');
+ if(kind==='dog')return shell('<path d="M190 81q25-13 30-36" fill="none" stroke="#704f3c" stroke-width="13" stroke-linecap="round"/><path d="M79 121 73 162h14l10-39m23 1 2 38h14l-2-40m42-4 4 44h14l-4-47" fill="#9d734f" stroke="#644735" stroke-width="3"/><path d="M66 74q18-20 52-17l55 5q28 4 34 29l-6 28q-13 23-52 23l-55-3q-31-5-34-30Z" fill="#af835a" stroke="#644735" stroke-width="3"/><path d="M103 61q26-7 36 7l-6 41q-27 4-36-14Z" fill="#f1d8ae"/><path d="M57 55q-19-24-30-13-7 17 5 37m49-24q15-26 29-20 9 17-11 38" fill="#704f3c" stroke="#553b30" stroke-width="3"/><path d="M48 53q-24 5-28 29l3 27q7 25 36 28 27 1 43-21l-1-36Q89 52 48 53Z" fill="#b78a60" stroke="#644735" stroke-width="3"/><path d="M36 104q23-7 47 0l-2 23q-23 13-44-2Z" fill="#f4ddb7"/><ellipse cx="29" cy="107" rx="8" ry="6" fill="#3b302b"/><circle cx="66" cy="83" r="4" fill="#282825"/><path d="M42 122q15 9 31 0" fill="none" stroke="#75543e" stroke-width="2"/>');
+ if(kind==='mouse')return shell('<path d="M165 112q30-11 42 17 12 27 27 17" fill="none" stroke="#a5847d" stroke-width="5" stroke-linecap="round"/><path d="M84 124v36m55-37v37" stroke="#988e87" stroke-width="9" stroke-linecap="round"/><ellipse cx="122" cy="106" rx="72" ry="42" fill="#a49b92" stroke="#706962" stroke-width="3"/><circle cx="59" cy="57" r="29" fill="#b6a79d" stroke="#706962" stroke-width="3"/><circle cx="101" cy="53" r="26" fill="#b6a79d" stroke="#706962" stroke-width="3"/><circle cx="59" cy="57" r="19" fill="#dca7a4"/><circle cx="101" cy="53" r="17" fill="#dca7a4"/><path d="M55 76q-26 0-35 22 0 31 34 39 34 4 48-23 6-29-19-40Z" fill="#aca39a" stroke="#706962" stroke-width="3"/><circle cx="65" cy="93" r="3" fill="#252421"/><ellipse cx="24" cy="105" rx="5" ry="4" fill="#da9596"/><path d="M31 108 7 102m25 11-27 2m27 3-23 11" stroke="#766f69" stroke-width="1.7"/>');
+ if(kind==='goose')return shell('<path d="M88 128v35m37-33v33m-49 0h25m12 0h26" fill="none" stroke="#d58b39" stroke-width="6" stroke-linecap="round"/><path d="M177 89q14-14 30-18-3 25-26 31" fill="#f4efe3" stroke="#978e79" stroke-width="2"/><path d="M65 98q11-31 50-37 39-2 72 26l-3 34q-19 28-63 28-45-2-59-26Z" fill="#f2eee3" stroke="#a59a85" stroke-width="3"/><path d="M104 84q31-9 62 13-9 27-41 27-23-4-21-40Z" fill="#ddd9cd"/><path d="M68 98q-12-37-4-69 7-24 23-21 15 5 15 25l-10 73" fill="#f4f1e7" stroke="#a59a85" stroke-width="3"/><path d="M86 10q-24-7-31 11l2 18q13 13 32 1Z" fill="#f5f2e7" stroke="#a59a85" stroke-width="3"/><path d="M55 26 23 32l33 11Z" fill="#e9a14d" stroke="#a86d30" stroke-width="2"/><circle cx="72" cy="24" r="3" fill="#292923"/>');
+ if(kind==='goat')return shell('<path d="M193 86q27-9 25-27 12 15-3 32" fill="#f5cfb5" stroke="#c69b81" stroke-width="2"/><path d="M91 117 84 162h13l11-42m24 0 3 42h13l-2-43m36-2 3 45h13l-5-49m13-24 9 73h12l-15-72" fill="#f2ceb3" stroke="#be947c" stroke-width="2"/><path d="M75 76q20-18 51-16l56 4q27 3 33 27l-5 30q-12 22-49 22l-59-3q-31-5-38-27Z" fill="#f5d1b8" stroke="#be947c" stroke-width="3"/><path d="M91 74q-5-28-24-43l-14 17 20 34Z" fill="#f5d1b8" stroke="#be947c" stroke-width="2"/><path d="M53 29q-17-20-26-12 0 17 18 26m17-12q24-25 41-21" fill="none" stroke="#262824" stroke-width="7" stroke-linecap="round"/><path d="M44 41q-15-8-24 1 4 11 22 11m29-6q15-9 25 0-5 10-23 11" fill="#f8ddc8" stroke="#be947c" stroke-width="2"/><path d="M31 49q-18 4-21 24-1 22 21 29 24 6 36-16l-3-24Q56 45 31 49Z" fill="#f7d8c0" stroke="#be947c" stroke-width="2"/><path d="M29 91q-1 15-9 23m16-21q-1 12-6 21" stroke="#e8b99a" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="66" r="3.5" fill="#262624"/><ellipse cx="13" cy="82" rx="4.5" ry="3" fill="#aa7b70"/><path d="M36 87q7 5 14 0" fill="none" stroke="#a77f6d" stroke-width="2"/>');
  if(kind==='cow'||kind==='bull')return shell(
   '<g stroke="#65483a" stroke-width="2.2" stroke-linejoin="round">'+
   '<path d="M78 120 73 157q0 6 7 6h7l8-40m20 0 1 40q0 6 7 6h7l1-46m39-1 1 41q0 6 7 6h7l-3-48m20-14 5 56q1 6 7 6h7l-8-63" fill="#d6b38d"/>'+
@@ -12393,7 +12437,7 @@ function freshWordIllustration(text,eggStyleOverride=null){
  const ns='http://www.w3.org/2000/svg';
  const svg=()=>{const el=document.createElementNS(ns,'svg');el.setAttribute('viewBox','0 0 160 140');el.setAttribute('class','vocabulary-art fresh-art');el.setAttribute('aria-hidden','true');return el;};
  const shape=(el,tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);el.append(n);return n;};
-  const animalKey=t.includes('петух')?'rooster':t.includes('бык')?'bull':t.includes('баран')||t.includes('бараш')?'ram':t.includes('овц')||t.includes('овеч')?'sheep':t.includes('коз')?'goat':t.includes('коров')?'cow':null;
+  const animalKey=t.includes('петух')?'rooster':t.includes('бык')?'bull':t.includes('баран')||t.includes('бараш')?'ram':t.includes('овц')||t.includes('овеч')?'sheep':t.includes('коз')?'goat':t.includes('коров')?'cow':t.includes('собак')||t.includes('щен')?'dog':t.includes('кош')||t.includes('кот')?'cat':t.includes('гус')?'goose':t.includes('мыш')?'mouse':null;
   if(animalKey){const el=svg();el.setAttribute('viewBox','0 0 240 180');el.innerHTML=farmAnimalCardSVG(animalKey).replace(/^<svg[^>]*>|<\/svg>$/g,'');return el;}
   const extraKey=t.includes('свин')?'pig':t.includes('лошад')||t.includes('конь')?'horse':t.includes('крол')?'rabbit':t.includes('цыпл')?'chick':t.includes('куриц')?'hen':t.includes('утк')?'duck':t.includes('трактор')?'tractor':t.includes('фонар')?'lantern':t.includes('морков')?'carrot':null;
   if(extraKey){const el=svg();el.setAttribute('viewBox','0 0 240 180');el.innerHTML=farmAnimalCardSVG(extraKey).replace(/^<svg[^>]*>|<\/svg>$/g,'');return el;}
@@ -12550,7 +12594,7 @@ function renderDiminutiveCards(word,answer,revealed){
   const card=document.createElement('div');card.className='diminutive-card'+(index?' small':'')+((revealed?index===1:index===0)?' selected':'');
   const picture=freshWordIllustration(word);
   if(picture)card.append(picture);else{const number=illustrationForQuestion(word,word);if(number){const img=document.createElement('img');img.className='vocabulary-art';img.src='assets/vocabulary/'+String(number).padStart(2,'0')+'.png';img.alt='';card.append(img);}}
-  const caption=document.createElement('span');caption.textContent=index?label.toLocaleLowerCase('ru'):word;card.append(caption);box.append(card);
+  const caption=document.createElement('span');caption.textContent=index?label.toLocaleLowerCase('ru'):word.toLocaleLowerCase('ru');card.append(caption);box.append(card);
  }
 }
 function renderPairCards(word,answer,kind,revealed){
@@ -12702,7 +12746,7 @@ function missingTaskStep(){
  return false;
 }
 function animalFigure(type,cx,cy,size,young=false){
- if(['cow','bull','sheep','ram','goat','rooster','pig','horse','rabbit','chick','hen','duck','carrot'].includes(type)){
+ if(['cow','bull','sheep','ram','goat','rooster','pig','horse','rabbit','chick','hen','duck','cat','dog','mouse','goose','carrot'].includes(type)){
   const scale=size*.82,x=cx-120*scale,y=cy-90*scale;
   const art=farmAnimalCardSVG(young&&type==='hen'?'chick':type).replace(/^<svg[^>]*>|<\/svg>$/g,'');
   return '<g transform="translate('+x+' '+y+') scale('+scale+')">'+art+'</g>';
@@ -12776,20 +12820,21 @@ function renderPrepositionScene(question,answer,placed){
 function stagedCardStep(){
  const dialog=$('dialog'),kind=dialog.dataset.pairTask;if(!kind)return false;
  const stage=Number(dialog.dataset.pairStage||0),[art,prompt,answers]=question();
+ const stageButton=$('answers').querySelector('.opt');
  if(kind==='preposition'){
   const name=prompt.match(/Где\s+([^?]+)\?/i)?.[1]?.toLocaleLowerCase('ru')||'предмет';
   if(stage===0){renderPrepositionScene(prompt,answers[0],true);$('prompt').textContent=name+' …';dialog.dataset.pairStage='1';return true;}
-  if(stage===1){$('prompt').textContent=name+' '+answers[0];dialog.dataset.pairStage='2';$('feedback').textContent=nextCountPraise();show('feedback',true);solved=true;updateQuestionProgress(1);const progress=taskProgress();if(progress.last)queueParcelItem(progress.type);return true;}
+  if(stage===1){$('prompt').textContent=name+' '+answers[0];dialog.dataset.pairStage='2';if(stageButton)stageButton.textContent='✓';$('feedback').textContent=nextCountPraise();show('feedback',true);solved=true;updateQuestionProgress(1);const progress=taskProgress();if(progress.last)queueParcelItem(progress.type);return true;}
   $('next').click();return true;
  }
  if(stage===0){
   if(kind==='moms'||kind==='many')renderPairCards(prompt,answers[0],kind,true);
   else if(kind==='tail'){
-   const picture=$('art').querySelector('svg'),start=performance.now(),from=[0,0,420,270],to=[18,74,236,152];
+   const picture=$('art').querySelector('svg'),start=performance.now(),from=[0,0,420,270],to=[149,70,225,145];
    const zoom=now=>{if(!picture?.isConnected)return;const t=Math.min(1,(now-start)/650),e=t*t*(3-2*t);picture.setAttribute('viewBox',from.map((value,i)=>value+(to[i]-value)*e).join(' '));if(t<1)requestAnimationFrame(zoom);};
    requestAnimationFrame(zoom);$('prompt').textContent=answers[0].toLocaleLowerCase('ru');
   }
-  dialog.dataset.pairStage='1';$('feedback').textContent=nextCountPraise();show('feedback',true);solved=true;updateQuestionProgress(1);const progress=taskProgress();if(progress.last)queueParcelItem(progress.type);return true;
+  dialog.dataset.pairStage='1';if(stageButton)stageButton.textContent='✓';$('feedback').textContent=nextCountPraise();show('feedback',true);solved=true;updateQuestionProgress(1);const progress=taskProgress();if(progress.last)queueParcelItem(progress.type);return true;
  }
  $('next').click();return true;
 }
@@ -12810,6 +12855,7 @@ function renderQuestion(){
   const missingItem=isMissingTask?missingTaskScenes[openStop.taskIds?.[round]]:null;
   $('dialog').dataset.foodTask=String(isFoodTask);$('dialog').dataset.foodPhase='0';$('dialog').dataset.foodRevealed='false';$('dialog').dataset.diminutiveTask=String(isDiminutiveTask);$('dialog').dataset.diminutiveRevealed='false';$('dialog').dataset.pairTask=isMomsTask?'moms':isOneManyTask?'many':isTailTask?'tail':isPrepositionTask?'preposition':'';$('dialog').dataset.pairStage='0';$('dialog').dataset.missingTask=String(!!missingItem);$('dialog').dataset.missingStage='0';
   if(missingItem){$('art').classList.remove('shelf-art');$('art').innerHTML=missingTaskArt(openStop.taskIds[round]);$('prompt').textContent=missingItem.start;}else if(isMomsTask||isOneManyTask){renderPairCards(prompt,answers[0],isMomsTask?'moms':'many',false);$('prompt').textContent='';}else if(isTailTask){$('art').classList.remove('shelf-art');$('art').innerHTML=animalTaskArt(prompt,'tail');$('prompt').textContent=prompt;}else if(isPrepositionTask){renderPrepositionScene(prompt,answers[0],false);$('prompt').textContent=prompt.split('?')[0]+'?';}else if(isFoodTask)$('art').replaceChildren(festiveFoodArt(prompt,false));else if(isDiminutiveTask)renderDiminutiveCards(prompt,answers[0],false);else if(art.startsWith('@pig-'))$('art').replaceChildren(pigFeedIllustration(art.slice(5)));else renderQuestionArt(art||prompt,prompt);if(!missingItem)$('prompt').textContent=(isDiminutiveTask||isMomsTask||isOneManyTask)?'':isPrepositionTask?prompt.split('?')[0]+'?':art||prompt;$('feedback').textContent='';show('next',false);
+  if(!missingItem&&!isPrepositionTask&&!/[.!?]/.test($('prompt').textContent))$('prompt').textContent=$('prompt').textContent.replace(/^./u,letter=>letter.toLocaleLowerCase('ru'));
  $('taskInstruction').textContent='';
  $('taskHint').textContent=taskHints[openStop.name]?.[round]||'Подумай, какое слово лучше подходит к вопросу.';
  show('taskHint',hintsVisible);$('hintToggle').setAttribute('aria-pressed',String(hintsVisible));
@@ -12846,11 +12892,11 @@ function renderQuestion(){
   $('art').replaceChildren(furniture,item);
  }else $('art').classList.remove('shelf-art');
  for(const option of shuffled(answers)){
-   const button=document.createElement('button');button.className='opt';
-   button.innerHTML=isDiminutiveTask?'›':openStop.approvedOral?'✓':option;button.disabled=false;button.setAttribute('aria-label',isDiminutiveTask?'Показать ласковое название':isCountTask?'Следующее слово':openStop.approvedOral?'Ответ произнесён':option);
+   const button=document.createElement('button');button.className='opt'+(isDiminutiveTask||isMomsTask||isOneManyTask||isTailTask||isPrepositionTask?' stage-control':'');
+   button.innerHTML=isDiminutiveTask||isMomsTask||isOneManyTask||isTailTask||isPrepositionTask?'›':openStop.approvedOral?'✓':option;button.disabled=false;button.setAttribute('aria-label',isDiminutiveTask?'Показать ласковое название':isCountTask?'Следующее слово':openStop.approvedOral?'Ответ произнесён':option);
    button.onclick=()=>{
    if($('dialog').dataset.pairTask){stagedCardStep();return;}
-   if(isDiminutiveTask){if(solved){$('next').click();return;}renderDiminutiveCards(prompt,answers[0],true);$('dialog').dataset.diminutiveRevealed='true';$('feedback').textContent=nextCountPraise();show('feedback',true);solved=true;updateQuestionProgress(1);if(progress.last)queueParcelItem(progress.type);button.setAttribute('aria-label','Следующее слово');return;}
+   if(isDiminutiveTask){if(solved){$('next').click();return;}renderDiminutiveCards(prompt,answers[0],true);$('dialog').dataset.diminutiveRevealed='true';$('feedback').textContent=nextCountPraise();show('feedback',true);solved=true;updateQuestionProgress(1);if(progress.last)queueParcelItem(progress.type);button.textContent='✓';button.setAttribute('aria-label','Следующее слово');return;}
    if(solved&&$('dialog').dataset.missingTask!=='true')return;
      if(missingItem){missingTaskStep();return;}
      if(isFoodTask){const phase=Number($('dialog').dataset.foodPhase||0);if(phase===0){$('art').querySelector('svg')?.classList.add('food-mixing');$('dialog').dataset.foodPhase='1';return;}if(phase===1){$('art').replaceChildren(festiveFoodArt(prompt,true));$('prompt').textContent=answers[0].toLocaleLowerCase('ru');$('dialog').dataset.foodPhase='2';$('dialog').dataset.foodRevealed='true';return;}solved=true;updateQuestionProgress(1);$('feedback').textContent=nextCountPraise();show('feedback',true);if(progress.last)queueParcelItem(progress.type);button.disabled=true;setTimeout(()=>{if(state==='task'&&solved)$('next').click();},650);return;}
@@ -12893,8 +12939,8 @@ $('next').onclick=()=>{
  if(pendingParcelStep!==null){placeParcelItem(pendingParcelStep);pendingParcelStep=null;}
  closeTask();carriedParcel.visible=false;taskStage='placing';
  setTimeout(()=>leaveRoom(()=>{
-  if(active.every(stop=>done.has(stop))){state='win';syncMusic();visibleGame.forEach(id=>show(id,false));show('win',true);show('deliver',false);$('again').focus();if(sfx)tone(990,.6);}
- }),1100);
+  if(active.every(stop=>done.has(stop))){state='win';syncMusic();visibleGame.forEach(id=>show(id,false));show('win',true);show('deliver',false);celebrateDeliveries();$('again').focus();}
+ }),delivered===stops[6]?3500:1100);
 };
 $('deliver').onclick=()=>{
  if(state==='room'){if(roomNear||isInsideTaskCircle())begin(station);}
@@ -13221,8 +13267,8 @@ function roomBlocked(px,pz){
 function taskItemDestination(index,step){
  const lane=(step-1)*.20;
  const positions=[
-  [3.73+lane,.44,-1.96],[-.22+lane,.61,-4.42],[3.25+lane,.34,1.25],
-  [(step-1)*.66,.61+step*.62,-5.55],[0+lane,.62,-5.05],[.64+lane,1.16,-3.20],[-5.40,3.02,5.40],[5.38,1.30,-.75]
+  [-4.55+lane,.44,-2.15],[-.22+lane,.61,-4.42],[3.25+lane,.34,1.25],
+  [-5.20,.18,-2.50],[0+lane,.62,-5.05],[4.50+lane,1.16,-4.20],[-5.40,3.02,5.40],[-3.15,1.30,1.15]
  ];
  if(index===6)return new THREE.Vector3(...positions[index]);
  return new THREE.Vector3(...(positions[index]||[0,.8,-3.3])).multiplyScalar(roomScale);
@@ -13247,6 +13293,7 @@ function animateParcelPlacements(){
    if(roomProps[move.step])roomProps[move.step].visible=true;
    if(move.item.name==='farmhouse tree star from delivery box'&&!move.item.userData.starLight){
     const light=new THREE.PointLight(0xffc94a,1.25,2.6,2.1);light.position.set(0,.05,.10);move.item.add(light);move.item.userData.starLight=light;
+    const tree=roomRoot.getObjectByName('decorated Christmas tree beside farmhouse entrance');if(tree)tree.userData.revealStart=clock;
    }
    if(move.fillsWagon){wagonPumpkins.forEach((fruit,index)=>{fruit.visible=true;fruit.scale.setScalar(.001);wagonFillAnimations.push({fruit,start:clock+index*.13,duration:.42,target:fruit.userData.finalScale});});}
    placementAnimations.splice(i,1);
@@ -13258,6 +13305,7 @@ function animateParcelPlacements(){
 const indoorTasksEnabled=true;
 function updateRoom(dt){
  animateRoomLife(clock);
+ if(station===stops[6]){const tree=roomRoot.getObjectByName('decorated Christmas tree beside farmhouse entrance');if(tree?.userData.revealStart){const ornaments=tree.userData.decorations||[],fraction=Math.min(1,(clock-tree.userData.revealStart)/2.1);ornaments.forEach((part,index)=>{part.visible=index<ornaments.length*fraction;});}}
  if(station===stops[2])animatePigsty(clock);
  if(station===stops[0])animateRoomHens(clock);
  if(station===stops[3])animateWorkshopEmbers(clock);
@@ -13300,7 +13348,7 @@ function updateRoom(dt){
    }else{roomNear=false;show('deliver',false);show('roomExit',false);}
  }
  const unpackElapsed=animateUnpacking(clock);animateParcelPlacements();
- if(taskStage==='unpacking'&&(!placedParcel||unpackElapsed>=1.75)){
+ if(taskStage==='unpacking'&&(!placedParcel||unpackElapsed>=1.22)){
   taskStage=null;state='task';$('deliveredCargo').textContent='';show('deliveredCargo',false);
   show('taskBackdrop',true);show('dialog',true);$('taskTitle').textContent=openStop.title;renderQuestion();$('hintToggle').focus();
  }
@@ -13358,6 +13406,7 @@ function frame(now){
  updateSceneAudio();
  if(state==='play'&&!$('exit').open)guide();
  show('fairNotice',state==='play'&&!sceneChange&&!$('exit').open&&Math.hypot(x-fairNoticeSite.x,z-fairNoticeSite.z)<1.65);
+ show('homeLockNotice',state==='play'&&!farmhouseReady()&&Math.hypot(x-stops[6].x,z-stops[6].z)<3.0);
  updateDestinationMarkers();
  updateRouteGuide();
  const inRoom=state==='room'||state==='task';
@@ -13428,6 +13477,17 @@ requestAnimationFrame(frame);
 window.addEventListener('pointerdown',()=>{if(state==='menu')syncMusic();},{passive:true});
 
 function cargoDrawing(index){
+ const special={
+  0:'<path d="M16 21h32l5 31H11Z" fill="#b78a54" stroke="#67482c" stroke-width="3"/><path d="M16 24h32l-2 7H18Z" fill="#e2bf7b"/><path d="M19 38q13-8 26 0m-23 5q10-6 20 0" fill="none" stroke="#f2d579" stroke-width="4"/><path d="M19 20q13-10 26 0" fill="none" stroke="#80613c" stroke-width="4"/>',
+  1:'<path d="M30 14q-4 14 2 24l-10 19q-4 6-7 0L9 43q-2-5 3-10l11-16Z" fill="#ee8429" stroke="#a34f20" stroke-width="3"/><path d="M31 16q-2-11-12-13m13 13q6-12 17-11m-18 12Q18 7 11 12" fill="none" stroke="#43844b" stroke-width="6" stroke-linecap="round"/><path d="M16 35l8 3m-7 5 5 2" stroke="#ffb95b" stroke-width="2"/>',
+  2:'<path d="M32 20C12 11 5 26 8 39q5 18 24 16 21 2 24-16c3-13-4-28-24-19Z" fill="#f38421" stroke="#ab521c" stroke-width="3"/><path d="M32 20q-15 2-15 19 2 13 15 16m0-35q15 2 15 19-2 13-15 16m0-35v35" fill="none" stroke="#d76c1b" stroke-width="2.5"/><path d="M32 21q-5-14 3-18 7 1 4 16" fill="#3e8044" stroke="#25643b" stroke-width="2"/>',
+  3:'<path d="M34 10h20v12H34l-6-4v-4Z" fill="#899b99" stroke="#4c6060" stroke-width="3"/><path d="M30 17 12 52q-2 4 2 6 4 2 6-2l18-34" fill="#b9844e" stroke="#68452e" stroke-width="3"/><path d="M35 10v12" stroke="#d7e0d9" stroke-width="2"/>',
+  4:'<ellipse cx="33" cy="34" rx="25" ry="14" fill="#664638" stroke="#3f2d2b" stroke-width="3"/><path d="M17 25q3-25 16-23 13 1 17 24" fill="none" stroke="#313332" stroke-width="8"/><path d="M13 38q18 14 40 0" fill="none" stroke="#e9d29b" stroke-width="12" stroke-dasharray="2 3"/><path d="M14 37q19 15 38 1" fill="none" stroke="#f8e7b9" stroke-width="3"/>',
+  5:'<path d="M9 10h28v45H9Z" fill="#e6c992" stroke="#9b7748" stroke-width="3"/><path d="M12 17h22m-19 7h17m-14 8h13" stroke="#b6915f" stroke-width="2"/><rect x="14" y="37" width="19" height="12" rx="2" fill="#f7edce"/><path d="M44 21h14v34H44Z" fill="#e5e6d2" stroke="#82937b" stroke-width="3"/><rect x="42" y="17" width="18" height="7" rx="2" fill="#6b856b"/><path d="M48 33h7m-7 5h7" stroke="#a9bb9a" stroke-width="2"/>',
+  6:'<path d="M32 5 39 24l20 1-16 13 5 20-16-12-16 12 5-20L5 25l20-1Z" fill="#f4c84f" stroke="#a7762c" stroke-width="3"/><path d="M32 13v28m-15-9h30" stroke="#ffe89a" stroke-width="2"/>',
+  7:'<rect x="9" y="27" width="29" height="28" rx="3" fill="#d95059" stroke="#863b42" stroke-width="3"/><rect x="27" y="15" width="28" height="40" rx="3" fill="#4f9470" stroke="#2d644d" stroke-width="3"/><path d="M25 29v26m-16-14h29m3-26v40m-14-23h28" stroke="#f6d775" stroke-width="5"/><path d="M25 29q-17-21-19-7 0 7 19 7m0 0q6-20 17-13 6 9-17 13" fill="#f6d775" stroke="#a47b32" stroke-width="2"/>'
+ };
+ if(special[index])return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="lift"><feDropShadow dx="1" dy="2" stdDeviation="1" flood-opacity=".3"/></filter></defs><g filter="url(#lift)">'+special[index]+'</g></svg>';
  const drawings=[
   `<path fill="#c5a06b" d="M16 12l3-5h26l3 5-6 8q11 12 9 31H13q-2-19 9-31z"/><path fill="none" d="M21 20h23M31 45V26m0 5-6-4m6 10 7-5m-7 11-6-4"/><path stroke="#e8cc90" d="M23 10h18"/>`,
   `<path fill="#9c774b" d="M9 31h46l-5 24H14z"/><path fill="none" stroke="#dac28a" d="M13 39h39M15 47h35M20 33l3 20m9-20v20m12-20-3 20"/><path fill="#dd903a" d="M19 22l12 6-11 23-4-4zM34 19l12 4-7 25-5-1z"/><path stroke="#76924e" d="M22 23l-3-10m5 11 6-12m8 9-1-11m4 11 8-9"/>`,
